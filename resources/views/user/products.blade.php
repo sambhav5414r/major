@@ -1,4 +1,5 @@
 <x-guest-layout>
+
     <!-- Page Header -->
     <section
         class="bg-gradient-to-br from-primary via-primary-dark to-primary text-white py-12 md:py-20 relative overflow-hidden">

@@ -68,6 +68,9 @@
         'resources\assets\js\main.js'
     ])
 
+    <x-chatbot />
+
+
     <!-- Mobile Menu Toggle -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
