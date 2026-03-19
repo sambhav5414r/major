@@ -123,9 +123,34 @@
               </div>
               <!--end::Col-->
 
-              <div class="col-lg-3 col-6">
+                <div class="col-lg-3 col-6">
                 <!--begin::Small Box Widget 5-->
                 <div class="small-box text-bg-primary">
+                  <div class="inner">
+                    <h3>{{ isset($products) && !empty($products) ? $products : 0 }}<sup class="fs-5"></sup></h3>
+                    <p>Products</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                  </svg>
+                  <a
+                    href="{{ route('products.index') }}"
+                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                  >
+                    More info <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+                <!--end::Small Box Widget 5-->
+              </div>
+              <!--end::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 5-->
+                <div class="small-box text-bg-success">
                   <div class="inner">
                     <h3>{{ isset($footers) && !empty($footers) ? $footers : 0 }}<sup class="fs-5"></sup></h3>
                     <p>Footers</p>

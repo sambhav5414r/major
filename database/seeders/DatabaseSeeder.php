@@ -26,5 +26,6 @@ class DatabaseSeeder extends Seeder
         $this->call(HeroSectionSeeder::class);
         $this->call(HeaderSeeder::class);
         $this->call(FooterSeeder::class);
+        $this->call(ProductSeeder::class);
     }
 }

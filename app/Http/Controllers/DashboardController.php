@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Menu;
 use App\Models\Footer;
 use App\Models\Header;
-use App\Models\MenuItem;
 use App\Models\HeroSection;
+use App\Models\Menu;
+use App\Models\MenuItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -18,7 +19,8 @@ class DashboardController extends Controller
         $heroes = HeroSection::isActive()->count();
         $headers = Header::isActive()->count();
         $footers = Footer::isActive()->count();
+        $products = Product::isActive() ->count();
 
-        return view('admin.pages.dashboard', compact('menus', 'menuItems', 'heroes', 'headers', 'footers'));
+        return view('admin.pages.dashboard', compact('menus', 'menuItems', 'heroes', 'headers', 'footers', 'products'));
     }
 }

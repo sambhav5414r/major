@@ -27,14 +27,7 @@ class UserController extends Controller
         return view('user.about', compact('header', 'footer'));
     }
 
-    public function products()
-    {
-        $header = $this->getHeader('products');
 
-        $footer = $this->getFooter('products');
-
-        return view('user.products', compact('header', 'footer'));
-    }
 
     public function gallery()
     {
@@ -123,39 +116,7 @@ class UserController extends Controller
         return view('user.warranty');
     }
 
-    public function show($id)
-    {
-        $products = [
-            1 => [
-                'title' => 'Khakhra Making Machine',
-                'image' => 'Product (3).jpg',
-            ],
-            2 => [
-                'title' => 'Khakhra & Bhakhri Making Machine',
-                'image' => 'Product (4).png',
-            ],
-            3 => [
-                'title' => 'Roti Making Machine 900 Roti/HR',
-                'image' => 'Product (1).jpg',
-            ],
-            4 => [
-                'title' => 'Roti Making Machine 300 Roti/HR',
-                'image' => 'Product (2).jpg',
-            ],
-            5 => [
-                'title' => 'Dough Divider Machine',
-                'image' => 'Product (5).png',
-            ],
-            6 => [
-                'title' => 'Flour Kneading Machine',
-                'image' => 'Product (6).png',
-            ],
-        ];
 
-        $product = $products[$id] ?? abort(404);
-
-        return view('user.product-detail', compact('product'));
-    }
 
     public function getHeader($slug)
     {

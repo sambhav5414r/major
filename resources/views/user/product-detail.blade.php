@@ -46,8 +46,8 @@
                 <div class="animate-on-scroll">
                     <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
                         <img id="product-image"
-                            src="{{ Vite::asset('resources/assets/images/' . $product['image']) }}"
-                            alt="{{ $product['title'] }}"
+                            src="{{ str_starts_with($product->image, 'products/') ? Storage::url($product->image) : Vite::asset('resources/assets/images/' . $product->image) }}"
+                            alt="{{ $product->title }}"
                             class="w-full h-auto object-contain rounded-lg">
                     </div>
                 </div>

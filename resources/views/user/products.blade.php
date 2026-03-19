@@ -46,171 +46,41 @@
     <section class="section-padding bg-gray-50">
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                <!-- Product 1: Khakhra Making Machine -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">KHAKHRA MAKING
-                                MACHINE</span>
+                @forelse($products as $product)
+                    <div
+                        class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
+                        <div class="relative h-64 bg-gray-100 overflow-hidden">
+                            <!-- Diagonal Banner -->
+                            <div
+                                class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
+                                <span
+                                    class="text-secondary font-bold text-xs uppercase tracking-wide">{{ Str::headline(Str::replace(['-', '_'], ' ', $product->title)) }}</span>
+                            </div>
+                            <!-- Product Image -->
+                            @if ($product->image)
+                                <img src="{{ str_starts_with($product->image, 'products/') ? Storage::url($product->image) : Vite::asset('resources/assets/images/' . $product->image) }}"
+                                    alt="{{ $product->title }}"
+                                    class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
+                            @endif
                         </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (3).jpg') }}"
-                            alt="Khakhra Making Machine"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Khakhra Making Machine</h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Khakhra Making Machine</p>
-                        <a href="{{ route('product-detail', $id = 1) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Product 2: Khakhra & Bhakhri Making Machine -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">KHAKHRA & BHAKHRI
-                                MAKING MACHINE</span>
+                        <div class="p-6">
+                            <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">{{ $product->title }}</h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                {{ $product->description ?? 'High quality food processing machine' }}</p>
+                            <a href="{{ route('product-detail', $product->slug) }}"
+                                class="text-secondary font-semibold hover:underline inline-flex items-center group">
+                                View Product
+                                <i
+                                    class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
+                            </a>
                         </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (4).png') }}"
-                            alt="Khakhra & Bhakhri Making Machine"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Khakhra & Bhakhri Making Machine
-                        </h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Khakhra & Bhakhri Making Machine
-                        </p>
-                        <a href="{{ route('product-detail', $id = 2) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
+                @empty
+                    <div class="col-span-full text-center py-12 text-gray-500">
+                        <i class="fas fa-boxes text-6xl mb-4 opacity-50"></i>
+                        <p class="text-xl">No products available at the moment.</p>
                     </div>
-                </div>
-
-                <!-- Product 3: Roti Making Machine 900 Roti/HR -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">ROTI MAKING
-                                MACHINE</span>
-                        </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (1).jpg') }}"
-                            alt="Roti Making Machine 900 Roti/HR"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Roti Making Machine 900 Roti/HR</h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Roti Machine<br>900 Roti in one
-                            Hours</p>
-                        <a href="{{ route('product-detail', $id = 3) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Product 4: Roti Making Machine 300 Roti/HR -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">ROTI MAKING
-                                MACHINE</span>
-                        </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (2).jpg') }}"
-                            alt="Roti Making Machine 300 Roti/HR"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Roti Making Machine 300 Roti/HR</h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Roti Machine<br>300 Roti in one
-                            Hours</p>
-                        <a href="{{ route('product-detail', $id = 4) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Product 5: Dough Divider Machine -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">DOUGH PROCESSING
-                                MACHINE</span>
-                        </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (5).png') }}"
-                            alt="Dough Divider Machine"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Dough Divider Machine</h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Dough Processing Machine</p>
-                        <a href="{{ route('product-detail', $id = 5) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Product 6: Flour Kneading Machine -->
-                <div
-                    class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
-                    <div class="relative h-64 bg-gray-100 overflow-hidden">
-                        <!-- Diagonal Banner -->
-                        <div
-                            class="absolute top-0 left-0 z-10 bg-gray-200/90 backdrop-blur-sm px-4 py-2 transform -skew-x-12 -translate-x-2">
-                            <span class="text-secondary font-bold text-xs uppercase tracking-wide">DOUGH PROCESSING
-                                MACHINE</span>
-                        </div>
-                        <!-- Product Image -->
-                        <img src="{{ Vite::asset('resources/assets/images/Product (6).png') }}"
-                            alt="Flour Kneading Machine"
-                            class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">Flour Kneading Machine</h3>
-                        <p class="text-gray-600 text-sm mb-4">Stainless Steel Automatic Flour Kneading Machine</p>
-                        <a href="{{ route('product-detail', $id = 6) }}"
-                            class="text-secondary font-semibold hover:underline inline-flex items-center group">
-                            View Product
-                            <i
-                                class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>

@@ -11,6 +11,8 @@ use App\Http\Controllers\MenuItemController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HeroSectionController;
 
+use App\Http\Controllers\ProductController;
+
 Route::get('/login', function () {
     return redirect('login');
 });
@@ -26,6 +28,7 @@ Route::prefix('/admin')->middleware(['auth'])->group(function () {
     Route::resource('headers', HeaderController::class);
 
     Route::resource('footers', FooterController::class);
+    Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
 
 });
 
@@ -36,14 +39,14 @@ Route::prefix('admin')->name('menu-items.')->group(function() {
 
 Route::get('/', [UserController::class, 'home'])->name('home');
 Route::get('about', [UserController::class, 'about'])->name('about');
-Route::get('products', [UserController::class, 'products'])->name('products');
+Route::get('products', [ProductController::class, 'index'])->name('products');
 Route::get('contact', [UserController::class, 'contact'])->name('contact');
 Route::get('gallery', [UserController::class, 'gallery'])->name('gallery');
 Route::get('service', [UserController::class, 'service'])->name('support.service');
 Route::get('warranty', [UserController::class, 'warranty'])->name('support.warranty');
 Route::get('blog', [UserController::class, 'blog'])->name('blog');
 Route::get('blog-detail/{id}', [UserController::class, 'blogDetail'])->name('blog-detail');
-Route::get('product-detail/{id}', [UserController::class, 'show'])->name('product-detail');
+Route::get('product-detail/{slug}', [ProductController::class, 'show'])->name('product-detail');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
