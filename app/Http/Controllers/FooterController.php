@@ -1,0 +1,118 @@
+<?php
+namespace App\Http\Controllers;
+
+use App\Http\Requests\FooterRequest;
+use App\Models\Footer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View as FacadesView;
+
+class FooterController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $query = Footer::query()->latest();
+
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->status !== null && $request->status !== '') {
+            $query->where('status', $request->status);
+        }
+
+        $footers = $query->get();
+
+        if ($request->ajax()) {
+            $html = FacadesView::make('admin.pages.footer.list', compact('footers'))->render();
+
+            return response()->json([
+                'html' => $html,
+            ]);
+        }
+
+        return view('admin.pages.footer.index', compact('footers'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.pages.footer.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(FooterRequest $request)
+    {
+        $data = $request->validated();
+
+        $data['links'] = $this->prepareLinks($request);
+
+        Footer::create($data);
+
+        return redirect()->route('footers.index')->with('success', 'Footer created successfully');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Footer $footer)
+    {
+        return view('admin.pages.footer.create', compact('footer'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(FooterRequest $request, Footer $footer)
+    {
+        $data = $request->validated();
+
+        $data['links'] = $this->prepareLinks($request);
+
+        $footer->update($data);
+
+        return redirect()->route('footers.index')->with('success', 'Footer updated successfully');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Footer $footer)
+    {
+        $footer->delete();
+
+        return back()->with('success', 'Footer deleted successfully');
+    }
+
+    /**
+     * Prepare footer links array
+     */
+    private function prepareLinks(Request $request): array
+    {
+        $links = [];
+
+        if ($request->link_url) {
+            foreach ($request->link_url as $index => $url) {
+                if ($url || ($request->link_title[$index] ?? null)) {
+                    $links[] = [
+                        'url'   => $url,
+                        'title' => $request->link_title[$index] ?? '',
+                        'class' => $request->link_class[$index] ?? '',
+                    ];
+                }
+            }
+        }
+
+        return $links;
+    }
+}
