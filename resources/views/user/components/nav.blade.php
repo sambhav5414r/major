@@ -3,9 +3,9 @@
     <div class="container mx-auto px-4">
         <div class="flex flex-wrap justify-between items-center text-sm">
           <div class="flex items-center space-x-6">
-            <a href="tel:+919016149709" class="flex items-center hover:text-[#F67325] transition-colors duration-300">
+            <a href="tel:+918128148645" class="flex items-center hover:text-[#F67325] transition-colors duration-300">
               <i class="fas fa-phone w-4 mr-2"></i>
-              <span class="font-medium">+91 9016149709</span>
+              <span class="font-medium">+91 8128148645</span>
             </a>
             <a href="mailto:hello.vertexenterprise@gmail.com" class="flex items-center hover:text-[#F67325] transition-colors duration-300">
               <i class="fas fa-envelope w-4 mr-2"></i>
@@ -13,7 +13,7 @@
             </a>
           </div>
           <div class="hidden md:flex items-center space-x-4">
-            <span class="text-xs bg-white/10 px-3 py-1 rounded">GST: 24CAFPK6978N1ZY</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded">GST: 24ABCDE1234F1Z2</span>
           </div>
         </div>
     </div>

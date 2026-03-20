@@ -132,9 +132,9 @@
                                 </div>
                             </div>
                             <div class="space-y-3">
-                                <a href="tel:+919016149709" class="flex items-center text-white hover:text-[#F67325] transition-colors">
+                                <a href="tel:+918128148645" class="flex items-center text-white hover:text-[#F67325] transition-colors">
                                     <i class="fas fa-phone w-5 mr-3"></i>
-                                    <span class="font-semibold">+91 9016149709</span>
+                                    <span class="font-semibold">+91 8128148645</span>
                                 </a>
                                 <a href="mailto:hello.vertexenterprise@gmail.com" class="flex items-center text-white hover:text-[#F67325] transition-colors">
                                     <i class="fas fa-envelope w-5 mr-3"></i>

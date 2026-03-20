@@ -178,9 +178,9 @@
                                     <h3
                                         class="text-xl font-bold text-[#173152] mb-3 group-hover:text-[#F67325] transition-colors duration-300">
                                         Phone Number</h3>
-                                    <a href="tel:+919016149709"
+                                    <a href="tel:+918128148645"
                                         class="text-gray-600 hover:text-[#F67325] transition-colors duration-300 font-semibold text-lg block">
-                                        +91 9016149709
+                                        +91 8128148645
                                     </a>
                                     <p class="text-gray-500 text-xs mt-1">Available 24/7</p>
                                 </div>
@@ -228,7 +228,7 @@
                                     <h3
                                         class="text-xl font-bold text-[#173152] mb-3 group-hover:text-[#F67325] transition-colors duration-300">
                                         GST Number</h3>
-                                    <p class="text-gray-600 font-mono text-sm">24CAFPK6978N1ZY</p>
+                                    <p class="text-gray-600 font-mono text-sm">24ABCDE1234F1Z2</p>
                                 </div>
                             </div>
                         </div>
@@ -275,7 +275,7 @@
 
                     <!-- Quick Action Buttons -->
                     <div class="grid grid-cols-2 gap-4">
-                        <a href="tel:+919016149709"
+                        <a href="tel:+918128148645"
                             class="bg-white rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-[#F67325]">
                             <div
                                 class="w-12 h-12 bg-[#F67325]/10 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#F67325] transition-colors">

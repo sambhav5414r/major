@@ -78,7 +78,7 @@
               </li>
               <li class="flex items-center">
                 <i class="fas fa-phone w-5 mr-3 flex-shrink-0 text-[#F67325]"></i>
-                <a href="tel:+919016149709" class="text-gray-300 hover:text-[#F67325] transition-colors duration-300">+91 9016149709</a>
+                <a href="tel:+918128148645" class="text-gray-300 hover:text-[#F67325] transition-colors duration-300">+91 8128148645</a>
               </li>
               <li class="flex items-center">
                 <i class="fas fa-envelope w-5 mr-3 flex-shrink-0 text-[#F67325]"></i>
@@ -86,7 +86,7 @@
               </li>
               <li class="flex items-center">
                 <i class="fas fa-file-invoice w-5 mr-3 flex-shrink-0 text-[#F67325]"></i>
-                <span class="text-gray-300">GST: 24CAFPK6978N1ZY</span>
+                <span class="text-gray-300">GST: 24ABCDE1234F1Z2</span>
               </li>
             </ul>
           </div>

@@ -114,7 +114,7 @@
                             <div>
                                 <h3 class="text-xl font-bold text-primary mb-2">Contact Our Support Team</h3>
                                 <p class="text-gray-600 leading-relaxed">
-                                    Reach out to us at <a href="mailto:hello.vertexenterprise@gmail.com" class="text-[#F67325] hover:underline font-semibold">hello.vertexenterprise@gmail.com</a> or call us at <a href="tel:+919016149709" class="text-[#F67325] hover:underline font-semibold">+91 9016149709</a>
+                                    Reach out to us at <a href="mailto:hello.vertexenterprise@gmail.com" class="text-[#F67325] hover:underline font-semibold">hello.vertexenterprise@gmail.com</a> or call us at <a href="tel:+918128148645" class="text-[#F67325] hover:underline font-semibold">+91 8128148645</a>
                                 </p>
                             </div>
                         </div>
