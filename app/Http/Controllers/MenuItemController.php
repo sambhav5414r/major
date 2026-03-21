@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\View as FacadesView;
 
 class MenuItemController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request, Menu $menu)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
         $query = $menu->allItems()->orderBy('sort_order', 'asc');
 
         if ($request->filled('search')) {
@@ -47,6 +47,10 @@ class MenuItemController extends Controller
      */
     public function create(Menu $menu)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.menus.menu-items.create', compact('menu'));
     }
 
@@ -55,6 +59,10 @@ class MenuItemController extends Controller
      */
     public function store(MenuItemRequest $request, Menu $menu)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $menu->items()->create($request->validated());
 
         return redirect()->route('menu-items.menus.items.index', $menu)->with('success', 'Menu item created successfully');

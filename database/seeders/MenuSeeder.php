@@ -14,7 +14,7 @@ class MenuSeeder extends Seeder
     public function run(): void
     {
         $menus = [
-            ['title' => 'Home', 'url' => '/', 'class' => 'text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group'],
+            ['title' => 'Home', 'url' => 'home', 'class' => 'text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group'],
             ['title' => 'About Us', 'url' => 'about', 'class' => 'text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group'],
             ['title' => 'Products', 'url' => 'products', 'class' => 'text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group'],
             ['title' => 'Gallery', 'url' => 'gallery', 'class' => 'text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group'],

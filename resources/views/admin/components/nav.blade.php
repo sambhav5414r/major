@@ -55,7 +55,10 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="{{ route('profile.edit') }}" class="btn btn-default btn-flat">Profile</a>
-                  <a href="{{ route('logout') }}" class="btn btn-default btn-flat float-end">Log out</a>
+                  <form method="POST" action="{{ route('logout') }}" class="float-end">
+                      @csrf
+                      <button type="submit" class="btn btn-default btn-flat">Log out</button>
+                    </form>
                 </li>
                 <!--end::Menu Footer-->
               </ul>

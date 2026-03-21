@@ -14,6 +14,10 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Access denied. Admin role required.');
+        }
+
         $menus = Menu::isActive()->count();
         $menuItems = MenuItem::isActive()->count();
         $heroes = HeroSection::isActive()->count();

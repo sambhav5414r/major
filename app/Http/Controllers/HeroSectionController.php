@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\View as FacadesView;
 
 class HeroSectionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
         $query = HeroSection::query()->orderBy('position', 'asc');
 
         if ($request->filled('search')) {
@@ -47,6 +47,10 @@ class HeroSectionController extends Controller
      */
     public function create()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.hero.create');
     }
 
@@ -55,6 +59,10 @@ class HeroSectionController extends Controller
      */
     public function store(HeroRequest $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -79,6 +87,10 @@ class HeroSectionController extends Controller
      */
     public function edit(HeroSection $hero)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.hero.create', compact('hero'));
     }
 
@@ -87,6 +99,10 @@ class HeroSectionController extends Controller
      */
     public function update(HeroRequest $request, HeroSection $hero)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -114,6 +130,10 @@ class HeroSectionController extends Controller
      */
     public function destroy(HeroSection $hero)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         if ($hero->image && Storage::disk('public')->exists($hero->image)) {
             Storage::disk('public')->delete($hero->image);
         }

@@ -10,6 +10,10 @@ class UserController extends Controller
 {
     public function home()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $heros = HeroSection::isActive()->get();
 
         $footer = $this->getFooter('home');
@@ -19,6 +23,10 @@ class UserController extends Controller
 
     public function about()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('about-us');
 
         $footer = $this->getFooter('about-us');
@@ -31,6 +39,10 @@ class UserController extends Controller
 
     public function gallery()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('gallery');
 
         $footer = $this->getFooter('gallery');
@@ -40,6 +52,10 @@ class UserController extends Controller
 
     public function contact()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('contact-us');
 
         $footer = $this->getFooter('contact-us');
@@ -49,6 +65,10 @@ class UserController extends Controller
 
     public function blog()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('blog');
 
         return view('user.blog', compact('header'));
@@ -56,6 +76,10 @@ class UserController extends Controller
 
     public function blogDetail($id)
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $blogs = [
             1 => [
                 'slug'     => 'advanced-chapati-making-machine',
@@ -104,6 +128,10 @@ class UserController extends Controller
 
     public function service()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('service');
 
         return view('user.service');
@@ -111,6 +139,10 @@ class UserController extends Controller
 
     public function warranty()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = $this->getHeader('warranty');
 
         return view('user.warranty');

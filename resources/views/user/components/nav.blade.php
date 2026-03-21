@@ -12,9 +12,25 @@
               <span class="font-medium">hello.vertexenterprise@gmail.com</span>
             </a>
           </div>
+
           <div class="hidden md:flex items-center space-x-4">
             <span class="text-xs bg-white/10 px-3 py-1 rounded">GST: 24ABCDE1234F1Z2</span>
+
+            @auth
+            <div class="flex items-center space-x-3">
+              <span class="text-xs bg-white/20 text-white px-3 py-1 rounded font-medium">Hi, {{ Auth::user()->name }}</span>
+              <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form-nav').submit();" class="flex items-center bg-[#F67325] hover:bg-red-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                <i class="fas fa-sign-out-alt mr-2"></i>
+                Logout
+              </a>
+              <form id="logout-form-nav" action="{{ route('logout') }}" method="POST" class="hidden">
+                @csrf
+              </form>
+            </div>
+            @endauth
+
           </div>
+
         </div>
     </div>
 </div>

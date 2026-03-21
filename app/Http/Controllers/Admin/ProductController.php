@@ -12,11 +12,11 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
         $query = Product::query()->latest();
 
         if ($request->filled('search')) {
@@ -50,6 +50,10 @@ class ProductController extends Controller
      */
     public function create()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.product.create');
     }
 
@@ -58,6 +62,10 @@ class ProductController extends Controller
      */
     public function store(ProductRequest $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -82,6 +90,10 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.product.create', compact('product'));
     }
 
@@ -117,6 +129,10 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         if ($product->image && Storage::disk('public')->exists($product->image)) {
             Storage::disk('public')->delete($product->image);
         }

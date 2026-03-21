@@ -8,11 +8,11 @@ use Illuminate\Support\Facades\View as FacadesView;
 
 class FooterController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
         $query = Footer::query()->latest();
 
         if ($request->filled('search')) {
@@ -45,6 +45,10 @@ class FooterController extends Controller
      */
     public function create()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.footer.create');
     }
 
@@ -53,6 +57,10 @@ class FooterController extends Controller
      */
     public function store(FooterRequest $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         $data['links'] = $this->prepareLinks($request);
@@ -67,6 +75,10 @@ class FooterController extends Controller
      */
     public function edit(Footer $footer)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.footer.create', compact('footer'));
     }
 
@@ -75,6 +87,10 @@ class FooterController extends Controller
      */
     public function update(FooterRequest $request, Footer $footer)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         $data['links'] = $this->prepareLinks($request);
@@ -89,6 +105,10 @@ class FooterController extends Controller
      */
     public function destroy(Footer $footer)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $footer->delete();
 
         return back()->with('success', 'Footer deleted successfully');

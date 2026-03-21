@@ -1,19 +1,19 @@
 <?php
 
-use App\Models\Header;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MenuController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FooterController;
 use App\Http\Controllers\HeaderController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\MenuItemController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HeroSectionController;
-
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\MenuItemController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
+use App\Models\Footer;
+use App\Models\Header;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/login', function () {
+Route::get('/', function () {
     return redirect('login');
 });
 
@@ -37,7 +37,7 @@ Route::prefix('admin')->name('menu-items.')->group(function() {
 });
 
 
-Route::get('/', [UserController::class, 'home'])->name('home');
+Route::get('home', [UserController::class, 'home'])->name('home');
 Route::get('about', [UserController::class, 'about'])->name('about');
 Route::get('products', [ProductController::class, 'index'])->name('products');
 Route::get('contact', [UserController::class, 'contact'])->name('contact');

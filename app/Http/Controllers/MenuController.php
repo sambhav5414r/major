@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\View as FacadesView;
 
 class MenuController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $query = Menu::query()->orderBy('sort_order', 'asc');
 
         if ($request->filled('search')) {
@@ -46,6 +47,10 @@ class MenuController extends Controller
      */
     public function create()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.menus.create');
     }
 
@@ -54,6 +59,10 @@ class MenuController extends Controller
      */
     public function store(MenuRequest $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         Menu::create($data);
@@ -66,6 +75,10 @@ class MenuController extends Controller
      */
     public function edit(Menu $menu)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.menus.create', compact('menu'));
     }
 
@@ -74,6 +87,10 @@ class MenuController extends Controller
      */
     public function update(MenuRequest $request, Menu $menu)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         $menu->update($data);

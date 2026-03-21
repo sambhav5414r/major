@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\View as FacadesView;
 
 class HeaderController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
         $query = Header::query()->latest();
 
         $status = $request->input('status');
@@ -50,6 +50,10 @@ class HeaderController extends Controller
      */
     public function create()
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.header.create');
     }
 
@@ -58,6 +62,10 @@ class HeaderController extends Controller
      */
     public function store(HeaderRequest $request)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -77,6 +85,10 @@ class HeaderController extends Controller
      */
     public function edit(Header $header)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         return view('admin.pages.header.create', compact('header'));
     }
 
@@ -85,6 +97,10 @@ class HeaderController extends Controller
      */
     public function update(HeaderRequest $request, Header $header)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -109,6 +125,10 @@ class HeaderController extends Controller
      */
     public function destroy(Header $header)
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
         if ($header->image) {
 
             $imageUsedCount = Header::where('image', $header->image)->count();
@@ -124,3 +144,4 @@ class HeaderController extends Controller
     }
 
 }
+
