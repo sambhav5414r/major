@@ -139,6 +139,16 @@
                         </li>
                     </ul>
                 </li>
+
+                <!-- Contacts -->
+                <li class="nav-item {{ request()->routeIs('contacts.*') ? 'menu-open' : '' }}">
+                    <a href="{{ route('contacts.index') }}"
+                       class="nav-link {{ request()->routeIs('contacts.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-envelope"></i>
+                        <p>Contact Messages</p>
+                    </a>
+                </li>
+
                         <li class="nav-item {{ request()->routeIs('products.*') ? 'menu-open' : '' }}">
                             <a href="#"
                                class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">

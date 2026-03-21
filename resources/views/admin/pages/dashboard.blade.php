@@ -149,8 +149,24 @@
               </div>
               <!--end::Col-->
               <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 5-->
+                <!-- Contact Messages -->
                 <div class="small-box text-bg-success">
+                  <div class="inner">
+                    <h3>{{ isset($unreadContacts) ? $unreadContacts : 0 }}<sup class="fs-5"></sup></h3>
+                    <p>Contact Messages</p>
+                  </div>
+                  <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                  <a href="{{ route('contacts.index') }}" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                    More info <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 5-->
+                <div class="small-box text-bg-warning">
                   <div class="inner">
                     <h3>{{ isset($footers) && !empty($footers) ? $footers : 0 }}<sup class="fs-5"></sup></h3>
                     <p>Footers</p>

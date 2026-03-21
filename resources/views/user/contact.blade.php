@@ -71,15 +71,28 @@
                             </div>
                         </div>
 
-                        <form id="contact-form" class="space-y-6">
+                        @if ($errors->any())
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mb-6 space-y-1">
+                                <div class="font-semibold">Please fix the following errors:</div>
+                                <ul class="list-disc list-inside text-sm">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('contact.store') }}" id="contactForm" class="space-y-6">
+                            @csrf
                             <div class="relative mb-6">
                                 <label for="name"
                                     class="flex items-center font-semibold text-[#173152] mb-2 text-sm uppercase tracking-wide">
                                     <i class="fas fa-user text-[#F67325] mr-2"></i>Full Name *
                                 </label>
-                                <input type="text" id="name" name="name" required
-                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400"
+                                <input type="text" id="name" name="name" value="{{ old('name') }}" required
+                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 @error('name') border-red-400 bg-red-50 @enderror"
                                     placeholder="John Doe">
+                                <x-input-error :messages="$errors->get('name')" class="mt-1 text-xs" />
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -88,9 +101,10 @@
                                         class="flex items-center font-semibold text-[#173152] mb-2 text-sm uppercase tracking-wide">
                                         <i class="fas fa-envelope text-[#F67325] mr-2"></i>Email Address *
                                     </label>
-                                    <input type="email" id="email" name="email" required
-                                        class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400"
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}" required
+                                        class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 @error('email') border-red-400 bg-red-50 @enderror"
                                         placeholder="john@example.com">
+                                    <x-input-error :messages="$errors->get('email')" class="mt-1 text-xs" />
                                 </div>
 
                                 <div class="relative mb-6">
@@ -98,9 +112,10 @@
                                         class="flex items-center font-semibold text-[#173152] mb-2 text-sm uppercase tracking-wide">
                                         <i class="fas fa-phone text-[#F67325] mr-2"></i>Phone Number *
                                     </label>
-                                    <input type="tel" id="phone" name="phone" required
-                                        class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400"
+                                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required
+                                        class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 @error('phone') border-red-400 bg-red-50 @enderror"
                                         placeholder="+91 9876543210">
+                                    <x-input-error :messages="$errors->get('phone')" class="mt-1 text-xs" />
                                 </div>
                             </div>
 
@@ -109,9 +124,10 @@
                                     class="flex items-center font-semibold text-[#173152] mb-2 text-sm uppercase tracking-wide">
                                     <i class="fas fa-tag text-[#F67325] mr-2"></i>Subject
                                 </label>
-                                <input type="text" id="subject" name="subject"
-                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400"
+                                <input type="text" id="subject" name="subject" value="{{ old('subject') }}"
+                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 @error('subject') border-red-400 bg-red-50 @enderror"
                                     placeholder="What is this regarding?">
+                                <x-input-error :messages="$errors->get('subject')" class="mt-1 text-xs" />
                             </div>
 
                             <div class="relative mb-6">
@@ -119,9 +135,10 @@
                                     class="flex items-center font-semibold text-[#173152] mb-2 text-sm uppercase tracking-wide">
                                     <i class="fas fa-comment-alt text-[#F67325] mr-2"></i>Message *
                                 </label>
-                                <textarea id="message" name="message" required rows="6"
-                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 resize-y min-h-[150px] leading-relaxed"
-                                    placeholder="Tell us about your requirements..."></textarea>
+                                <textarea id="message" name="message" required rows="6" {{ old('message') ? 'value=' . old('message') : '' }}
+                                    class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl bg-gray-50 text-[#173152] text-base transition-all duration-300 focus:outline-none focus:border-[#F67325] focus:bg-white focus:shadow-[0_0_0_4px_rgba(246,115,37,0.1)] focus:-translate-y-0.5 placeholder:text-gray-400 resize-y min-h-[150px] leading-relaxed @error('message') border-red-400 bg-red-50 @enderror"
+                                    placeholder="Tell us about your requirements...">{{ old('message') }}</textarea>
+                                <x-input-error :messages="$errors->get('message')" class="mt-1 text-xs" />
                             </div>
 
                             <button type="submit"

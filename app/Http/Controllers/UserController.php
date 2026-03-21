@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactRequest;
+use App\Models\Contact;
 use App\Models\Footer;
 use App\Models\Header;
 use App\Models\HeroSection;
@@ -61,6 +63,30 @@ class UserController extends Controller
         $footer = $this->getFooter('contact-us');
 
         return view('user.contact', compact('header', 'footer'));
+    }
+
+    public function store(ContactRequest $request)
+    {
+        if ($request->ajax() || $request->wantsJson()) {
+            $data = $request->validated();
+            $data['ip_address'] = $request->ip();
+            $data['user_agent'] = $request->userAgent();
+
+            Contact::create($data);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Thank you for your message! We will get back to you soon.'
+            ]);
+        }
+
+        $data = $request->validated();
+        $data['ip_address'] = $request->ip();
+        $data['user_agent'] = $request->userAgent();
+
+        Contact::create($data);
+
+        return back()->with('success', 'Thank you for your message! We will get back to you soon.');
     }
 
     public function blog()

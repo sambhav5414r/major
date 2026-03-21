@@ -28,6 +28,7 @@ Route::prefix('/admin')->middleware(['auth'])->group(function () {
     Route::resource('headers', HeaderController::class);
 
     Route::resource('footers', FooterController::class);
+    Route::resource('contacts', \App\Http\Controllers\ContactController::class);
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
 
 });
@@ -41,6 +42,7 @@ Route::get('home', [UserController::class, 'home'])->name('home');
 Route::get('about', [UserController::class, 'about'])->name('about');
 Route::get('products', [ProductController::class, 'index'])->name('products');
 Route::get('contact', [UserController::class, 'contact'])->name('contact');
+Route::post('contact', [UserController::class, 'store'])->name('contact.store');
 Route::get('gallery', [UserController::class, 'gallery'])->name('gallery');
 Route::get('service', [UserController::class, 'service'])->name('support.service');
 Route::get('warranty', [UserController::class, 'warranty'])->name('support.warranty');
