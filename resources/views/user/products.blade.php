@@ -66,6 +66,11 @@
                         </div>
                         <div class="p-6">
                             <h3 class="text-xl md:text-2xl font-bold text-primary mb-2">{{ $product->title }}</h3>
+                            @if($product->price)
+                                <div class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-bold text-lg mb-4 inline-block">
+                                    ₹{{ number_format($product->price, 0) }}
+                                </div>
+                            @endif
                             <p class="text-gray-600 text-sm mb-4">
                                 {{ $product->description ?? 'High quality food processing machine' }}</p>
                             <a href="{{ route('product-detail', $product->slug) }}"

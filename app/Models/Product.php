@@ -20,12 +20,14 @@ class Product extends Model
         'specs',
         'status',
         'position',
+        'price',
     ];
 
     protected $casts = [
         'content' => 'array',
         'features' => 'array',
         'specs' => 'array',
+        'price' => 'decimal:2',
     ];
 
     protected static function boot()

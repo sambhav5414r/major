@@ -37,18 +37,20 @@ Route::prefix('admin')->name('menu-items.')->group(function() {
     Route::resource('menus.items', MenuItemController::class);
 });
 
+Route::middleware('auth')->group(function () {
+    Route::get('home', [UserController::class, 'home'])->name('home');
+    Route::get('about', [UserController::class, 'about'])->name('about');
+    Route::get('contact', [UserController::class, 'contact'])->name('contact');
+    Route::post('contact', [UserController::class, 'store'])->name('contact.store');
+    Route::get('gallery', [UserController::class, 'gallery'])->name('gallery');
+    Route::get('service', [UserController::class, 'service'])->name('support.service');
+    Route::get('warranty', [UserController::class, 'warranty'])->name('support.warranty');
+    Route::get('blog', [UserController::class, 'blog'])->name('blog');
+    Route::get('blog-detail/{id}', [UserController::class, 'blogDetail'])->name('blog-detail');
+    Route::get('products', [ProductController::class, 'index'])->name('products');
+    Route::get('product-detail/{slug}', [ProductController::class, 'show'])->name('product-detail');
+});
 
-Route::get('home', [UserController::class, 'home'])->name('home');
-Route::get('about', [UserController::class, 'about'])->name('about');
-Route::get('products', [ProductController::class, 'index'])->name('products');
-Route::get('contact', [UserController::class, 'contact'])->name('contact');
-Route::post('contact', [UserController::class, 'store'])->name('contact.store');
-Route::get('gallery', [UserController::class, 'gallery'])->name('gallery');
-Route::get('service', [UserController::class, 'service'])->name('support.service');
-Route::get('warranty', [UserController::class, 'warranty'])->name('support.warranty');
-Route::get('blog', [UserController::class, 'blog'])->name('blog');
-Route::get('blog-detail/{id}', [UserController::class, 'blogDetail'])->name('blog-detail');
-Route::get('product-detail/{slug}', [ProductController::class, 'show'])->name('product-detail');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

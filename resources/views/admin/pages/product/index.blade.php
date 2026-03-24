@@ -25,14 +25,15 @@
                     <tr>
                         <th>#</th>
                         <th>Image</th>
-<th>Title</th>
-                    <th>Description</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Price (₹)</th>
                     <th>Status</th>
                     <th width="140">Action</th>
                     </tr>
                 </thead>
                 <tbody id="productTable">
-@include('admin.pages.product.list', ['products' => $products])
+                    @include('admin.pages.product.list', ['products' => $products])
                 </tbody>
             </table>
         </div>
@@ -46,7 +47,7 @@
 
                 function fetchProducts() {
                     $.ajax({
-url: "{{ route('products.index') }}",
+                        url: "{{ route('products.index') }}",
                         type: "GET",
                         data: {
                             search: $('#search').val(),

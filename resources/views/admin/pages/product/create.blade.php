@@ -35,6 +35,13 @@
                     @error('description') <p class="text-danger">{{ $message }}</p> @enderror
                 </div>
 
+                {{-- Price --}}
+                <div class="mb-3">
+                    <label class="form-label">Price (₹)</label>
+                    <input type="number" step="0.01" name="price" class="form-control" value="{{ old('price', isset($product) ? $product->price : '') }}" min="0">
+                    @error('price') <p class="text-danger">{{ $message }}</p> @enderror
+                </div>
+
                 {{-- Image --}}
                 <div class="mb-3">
                     <label class="form-label">Image</label>

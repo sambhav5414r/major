@@ -9,7 +9,9 @@
             @endif
         </td>
         <td><strong>{{ $product->title }}</strong></td>
+
         <td>{{ Str::limit($product->description, 80) }}</td>
+        <td>{{ $product->price ? '₹' . number_format($product->price, 2) : '—' }}</td>
         <td>
             <span class="badge {{ $product->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
                 {{ ucfirst($product->status) }}

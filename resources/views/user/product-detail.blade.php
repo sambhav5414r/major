@@ -56,8 +56,22 @@
                 <div class="animate-on-scroll">
                     <h1 id="product-title"
                         class="text-4xl md:text-5xl font-extrabold text-primary mb-6 leading-tight">
-                        {{ $product['title'] }}
+                        {{ $product->title }}
                     </h1>
+                    @if($product->price)
+                    <div class="mb-8 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-500 rounded-lg shadow-md">
+                        <div class="flex items-baseline justify-between">
+                            <div>
+                                <span class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Starting Price</span>
+                                <div class="text-4xl md:text-5xl font-black text-green-600 mt-1">₹{{ number_format($product->price, 0) }}</div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-2xl font-bold text-green-500">Inclusive</span>
+                                <span class="text-xs text-gray-500">GST & Installation</span>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
                     <p id="product-description" class="text-gray-600 text-lg mb-8 leading-relaxed">
                         With decades of expertise, VERTEX presents the world's finest Semi-Automatic Roti Making Machine. Crafted through meticulous research and innovative engineering, this compact yet powerful solution redefines efficiency with its advanced three-conveyor system and 360° roti baking technology. Designed for seamless operation, it features a precision-engineered motor and gearbox for optimal output and minimal maintenance, while superior-grade heating components ensure exceptional insulation and consistently flawless performance.
                     </p>
@@ -137,13 +151,7 @@
             </div>
 
             <!-- Additional Features Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-lg text-center hover:shadow-lg transition-all duration-300 animate-on-scroll">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-conveyor-belt text-2xl text-secondary"></i>
-                    </div>
-                    <h4 class="font-bold text-primary mb-2">Advanced Three Conveyor Technology</h4>
-                </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                 <div class="bg-white p-6 rounded-lg text-center hover:shadow-lg transition-all duration-300 animate-on-scroll">
                     <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-compress-arrows-alt text-2xl text-secondary"></i>

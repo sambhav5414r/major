@@ -32,6 +32,7 @@ class ProductSeeder extends Seeder
                     'capacity' => '500 kg/hr',
                 ],
                 'position' => 1,
+                'price' => 200000.00,
             ],
             [
                 'title' => 'Khakhra & Bhakhri Making Machine',
@@ -50,6 +51,7 @@ class ProductSeeder extends Seeder
                     'capacity' => '400 kg/hr',
                 ],
                 'position' => 2,
+                'price' => 215000.00,
             ],
             [
                 'title' => 'Roti Making Machine 900 Roti/HR',
@@ -68,6 +70,7 @@ class ProductSeeder extends Seeder
                     'capacity' => '900 Roti/Hour',
                 ],
                 'position' => 3,
+                'price' => 150000.00,
             ],
             [
                 'title' => 'Roti Making Machine 300 Roti/HR',
@@ -86,6 +89,7 @@ class ProductSeeder extends Seeder
                     'capacity' => '300 Roti/Hour',
                 ],
                 'position' => 4,
+                'price' => 175000.00,
             ],
             [
                 'title' => 'Dough Divider Machine',
@@ -101,6 +105,7 @@ class ProductSeeder extends Seeder
                     'model' => 'DD-01',
                 ],
                 'position' => 5,
+                'price' => 125000.00,
             ],
             [
                 'title' => 'Flour Kneading Machine',
@@ -116,6 +121,7 @@ class ProductSeeder extends Seeder
                     'model' => 'FK-01',
                 ],
                 'position' => 6,
+                'price' => 100000.00,
             ],
         ];
 

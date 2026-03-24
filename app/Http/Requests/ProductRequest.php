@@ -22,12 +22,13 @@ class ProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-'title' => 'required|string|max:255',
+            'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'slug' => 'nullable|string|max:255|unique:products,slug,' . optional($this->product)->id,
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:active,inactive',
             'position' => 'required|integer|min:0',
+            'price' => 'nullable|numeric|min:0|max:9999999.99',
         ];
     }
 

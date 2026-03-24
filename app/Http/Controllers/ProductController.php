@@ -10,6 +10,10 @@ class ProductController extends Controller
 {
     public function index()
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $header = Header::isActive()->where('slug', 'products')->first();
         $footer = Footer::isActive()->where('slug', 'products')->first();
         $products = Product::isActive()->orderBy('position')->get();
@@ -19,6 +23,10 @@ class ProductController extends Controller
 
     public function show($slug)
     {
+        if (auth()->check() && auth()->user()->role === 'admin') {
+            abort(403, 'Unauthorized. Admin cannot access user panel.');
+        }
+
         $product = Product::isActive()->where('slug', $slug)->firstOrFail();
 
         $header = Header::isActive()->where('slug', 'product-detail')->first();
