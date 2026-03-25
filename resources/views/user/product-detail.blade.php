@@ -475,6 +475,120 @@
                         </div>
                     </div>
 
+                    <!-- UPI Details -->
+                    <div id="upiDetails" class="mb-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                        <h5 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i class="fas fa-mobile-alt mr-2"></i> Enter UPI Details
+                        </h5>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">UPI ID <span class="text-red-500">*</span></label>
+                            <div class="flex">
+                                <input type="text" name="upi_id" id="inputUpiId" placeholder="yourname@upi"
+                                       class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                <span class="inline-flex items-center px-4 py-3 bg-gray-100 border border-l-0 border-gray-300 rounded-r-lg text-gray-600">
+                                    @upi
+                                </span>
+                            </div>
+                            <small class="text-red-500 error-msg hidden" id="errorUpiId"></small>
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div id="cardDetails" class="mb-6 p-4 bg-purple-50 rounded-xl border border-purple-200 hidden">
+                        <h5 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i class="fas fa-credit-card mr-2"></i> Enter Card Details
+                        </h5>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Card Number <span class="text-red-500">*</span></label>
+                            <input type="text" name="card_number" id="inputCardNumber" placeholder="1234 5678 9012 3456" maxlength="19"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                            <small class="text-red-500 error-msg hidden" id="errorCardNumber"></small>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date <span class="text-red-500">*</span></label>
+                                <input type="text" name="card_expiry" id="inputCardExpiry" placeholder="MM/YY" maxlength="5"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                <small class="text-red-500 error-msg hidden" id="errorCardExpiry"></small>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">CVV <span class="text-red-500">*</span></label>
+                                <input type="password" name="card_cvv" id="inputCardCvv" placeholder="123" maxlength="4"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                <small class="text-red-500 error-msg hidden" id="errorCardCvv"></small>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Cardholder Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="card_name" id="inputCardName" placeholder="Name on card"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                            <small class="text-red-500 error-msg hidden" id="errorCardName"></small>
+                        </div>
+                    </div>
+
+                    <!-- Net Banking Details -->
+                    <div id="netbankingDetails" class="mb-6 p-4 bg-green-50 rounded-xl border border-green-200 hidden">
+                        <h5 class="font-bold text-green-800 mb-3 flex items-center">
+                            <i class="fas fa-university mr-2"></i> Select Bank
+                        </h5>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Select Bank <span class="text-red-500">*</span></label>
+                            <select name="bank_name" id="inputBankName"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                <option value="">-- Select Bank --</option>
+                                <option value="sbi">State Bank of India</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                                <option value="pnb">Punjab National Bank</option>
+                                <option value="bob">Bank of Baroda</option>
+                                <option value="yes">Yes Bank</option>
+                                <option value="kotak">Kotak Bank</option>
+                                <option value="idbi">IDBI Bank</option>
+                                <option value="other">Other Banks</option>
+                            </select>
+                            <small class="text-red-500 error-msg hidden" id="errorBankName"></small>
+                        </div>
+                    </div>
+
+                    <!-- Wallet Details -->
+                    <div id="walletDetails" class="mb-6 p-4 bg-yellow-50 rounded-xl border border-yellow-200 hidden">
+                        <h5 class="font-bold text-yellow-800 mb-3 flex items-center">
+                            <i class="fas fa-wallet mr-2"></i> Select Wallet
+                        </h5>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="wallet-option cursor-pointer">
+                                <input type="radio" name="wallet_type" value="paytm" class="hidden">
+                                <div class="wallet-option-content">
+                                    <img src="https://cdn-icons-png.flaticon.com/128/5968/5968133.png" alt="Paytm" class="w-10 h-10 mx-auto mb-1">
+                                    <span class="text-xs font-medium">Paytm</span>
+                                </div>
+                            </label>
+                            <label class="wallet-option cursor-pointer">
+                                <input type="radio" name="wallet_type" value="phonepe" class="hidden">
+                                <div class="wallet-option-content">
+                                    <img src="https://cdn-icons-png.flaticon.com/128/6124/6124998.png" alt="PhonePe" class="w-10 h-10 mx-auto mb-1">
+                                    <span class="text-xs font-medium">PhonePe</span>
+                                </div>
+                            </label>
+                            <label class="wallet-option cursor-pointer">
+                                <input type="radio" name="wallet_type" value="gpay" class="hidden">
+                                <div class="wallet-option-content">
+                                    <img src="https://cdn-icons-png.flaticon.com/128/6124/6124997.png" alt="Google Pay" class="w-10 h-10 mx-auto mb-1">
+                                    <span class="text-xs font-medium">Google Pay</span>
+                                </div>
+                            </label>
+                            <label class="wallet-option cursor-pointer">
+                                <input type="radio" name="wallet_type" value="amazon" class="hidden">
+                                <div class="wallet-option-content">
+                                    <img src="https://cdn-icons-png.flaticon.com/128/5968/5968848.png" alt="Amazon Pay" class="w-10 h-10 mx-auto mb-1">
+                                    <span class="text-xs font-medium">Amazon Pay</span>
+                                </div>
+                            </label>
+                        </div>
+                        <small class="text-red-500 error-msg hidden mt-2 block" id="errorWalletType"></small>
+                    </div>
+
                     <!-- Terms -->
                     <div class="mb-6">
                         <label class="flex items-start cursor-pointer">
@@ -537,8 +651,17 @@
             document.getElementById('paymentErrors').classList.add('hidden');
             document.getElementById('payButton').disabled = false;
             document.getElementById('payButtonText').textContent = 'Pay ₹{{ number_format($product->price, 2) }}';
+            
+            // Reset payment method selection
             document.querySelectorAll('.payment-method-card').forEach(card => card.classList.remove('selected'));
             document.querySelector('.payment-method-card input[value="upi"]').closest('.payment-method-card').classList.add('selected');
+            
+            // Hide all payment details, show UPI by default
+            document.getElementById('upiDetails').classList.remove('hidden');
+            document.getElementById('cardDetails').classList.add('hidden');
+            document.getElementById('netbankingDetails').classList.add('hidden');
+            document.getElementById('walletDetails').classList.add('hidden');
+            document.querySelectorAll('.wallet-option-content').forEach(el => el.classList.remove('selected-wallet'));
         }
 
         function validateForm() {
@@ -590,6 +713,83 @@
                 address.classList.add('border-red-500');
                 errors.push('Please enter your complete delivery address');
                 isValid = false;
+            }
+
+            // Payment method specific validation
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value;
+            
+            if (paymentMethod === 'upi') {
+                const upiId = document.getElementById('inputUpiId');
+                const upiRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z]{2,}$/;
+                if (!upiId.value.trim() || !upiRegex.test(upiId.value.trim())) {
+                    document.getElementById('errorUpiId').textContent = 'Please enter a valid UPI ID (e.g., yourname@upi)';
+                    document.getElementById('errorUpiId').classList.remove('hidden');
+                    upiId.classList.add('border-red-500');
+                    errors.push('Please enter a valid UPI ID');
+                    isValid = false;
+                }
+            }
+            
+            if (paymentMethod === 'card') {
+                const cardNumber = document.getElementById('inputCardNumber');
+                const cardExpiry = document.getElementById('inputCardExpiry');
+                const cardCvv = document.getElementById('inputCardCvv');
+                const cardName = document.getElementById('inputCardName');
+                
+                const cleanCardNumber = cardNumber.value.replace(/\s/g, '');
+                if (!cleanCardNumber || cleanCardNumber.length < 16) {
+                    document.getElementById('errorCardNumber').textContent = 'Please enter a valid 16-digit card number';
+                    document.getElementById('errorCardNumber').classList.remove('hidden');
+                    cardNumber.classList.add('border-red-500');
+                    errors.push('Please enter a valid card number');
+                    isValid = false;
+                }
+                
+                const expiryRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+                if (!expiryRegex.test(cardExpiry.value)) {
+                    document.getElementById('errorCardExpiry').textContent = 'Please enter valid expiry (MM/YY)';
+                    document.getElementById('errorCardExpiry').classList.remove('hidden');
+                    cardExpiry.classList.add('border-red-500');
+                    errors.push('Please enter valid card expiry date');
+                    isValid = false;
+                }
+                
+                if (!cardCvv.value || cardCvv.value.length < 3) {
+                    document.getElementById('errorCardCvv').textContent = 'Please enter valid CVV';
+                    document.getElementById('errorCardCvv').classList.remove('hidden');
+                    cardCvv.classList.add('border-red-500');
+                    errors.push('Please enter valid CVV');
+                    isValid = false;
+                }
+                
+                if (!cardName.value.trim() || cardName.value.trim().length < 2) {
+                    document.getElementById('errorCardName').textContent = 'Please enter cardholder name';
+                    document.getElementById('errorCardName').classList.remove('hidden');
+                    cardName.classList.add('border-red-500');
+                    errors.push('Please enter cardholder name');
+                    isValid = false;
+                }
+            }
+            
+            if (paymentMethod === 'netbanking') {
+                const bankName = document.getElementById('inputBankName');
+                if (!bankName.value) {
+                    document.getElementById('errorBankName').textContent = 'Please select a bank';
+                    document.getElementById('errorBankName').classList.remove('hidden');
+                    bankName.classList.add('border-red-500');
+                    errors.push('Please select a bank');
+                    isValid = false;
+                }
+            }
+            
+            if (paymentMethod === 'wallet') {
+                const walletChecked = document.querySelector('input[name="wallet_type"]:checked');
+                if (!walletChecked) {
+                    document.getElementById('errorWalletType').textContent = 'Please select a wallet';
+                    document.getElementById('errorWalletType').classList.remove('hidden');
+                    errors.push('Please select a wallet');
+                    isValid = false;
+                }
             }
 
             if (!terms.checked) {
@@ -749,8 +949,10 @@
             }
         });
 
+        // Payment method change handler
         document.querySelectorAll('.payment-method-card input').forEach(input => {
             input.addEventListener('change', function() {
+                // Update selected state
                 document.querySelectorAll('.payment-method-card').forEach(card => {
                     card.classList.remove('selected');
                     card.querySelector('i').classList.remove('text-[#F67325]');
@@ -759,7 +961,55 @@
                 this.closest('.payment-method-card').classList.add('selected');
                 this.closest('.payment-method-card').querySelector('i').classList.remove('text-gray-500');
                 this.closest('.payment-method-card').querySelector('i').classList.add('text-[#F67325]');
+                
+                // Show/hide payment method forms
+                const method = this.value;
+                document.getElementById('upiDetails').classList.add('hidden');
+                document.getElementById('cardDetails').classList.add('hidden');
+                document.getElementById('netbankingDetails').classList.add('hidden');
+                document.getElementById('walletDetails').classList.add('hidden');
+                
+                if (method === 'upi') {
+                    document.getElementById('upiDetails').classList.remove('hidden');
+                } else if (method === 'card') {
+                    document.getElementById('cardDetails').classList.remove('hidden');
+                } else if (method === 'netbanking') {
+                    document.getElementById('netbankingDetails').classList.remove('hidden');
+                } else if (method === 'wallet') {
+                    document.getElementById('walletDetails').classList.remove('hidden');
+                }
             });
+        });
+
+        // Wallet option selection
+        document.querySelectorAll('.wallet-option input').forEach(input => {
+            input.addEventListener('change', function() {
+                document.querySelectorAll('.wallet-option').forEach(opt => {
+                    opt.querySelector('.wallet-option-content').classList.remove('selected-wallet');
+                });
+                this.closest('.wallet-option').querySelector('.wallet-option-content').classList.add('selected-wallet');
+            });
+        });
+
+        // Card number formatting
+        document.getElementById('inputCardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue.substring(0, 19);
+        });
+
+        // Card expiry formatting
+        document.getElementById('inputCardExpiry')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV - numbers only
+        document.getElementById('inputCardCvv')?.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
         });
 
         document.getElementById('inputAddress').addEventListener('input', function() {
@@ -825,6 +1075,21 @@
         }
         .border-red-500 {
             border-color: #ef4444 !important;
+        }
+        .wallet-option-content {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+        .wallet-option-content:hover {
+            border-color: #F67325;
+        }
+        .wallet-option-content.selected-wallet {
+            border-color: #F67325;
+            background: #fff7ed;
         }
     </style>
 </x-guest-layout>
