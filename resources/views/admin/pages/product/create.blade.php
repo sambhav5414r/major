@@ -47,11 +47,16 @@
                     <label class="form-label">Image</label>
                     <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
                     @error('image') <p class="text-danger">{{ $message }}</p> @enderror
-                    @if(isset($product) && $product->image)
-                        <div class="mt-2">
-                            <img src="{{ Storage::url($product->image) }}" id="imagePreview" width="200" class="rounded shadow">
-                        </div>
-                    @endif
+
+                    {{-- Existing image / Preview --}}
+                    <div class="mt-2">
+                        @isset($product->image)
+                            <img id="imagePreview" src="{{ Storage::url($product->image) }}"
+                                 width="200" class="rounded shadow">
+                        @else
+                            <img id="imagePreview" style="display:none;" width="200" class="rounded shadow">
+                        @endisset
+                    </div>
                 </div>
 
                 {{-- Content (JSON array) --}}
@@ -101,13 +106,10 @@
 
     @push('scripts')
     <script>
-        function previewImage(event) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById('imagePreview');
-                if (img) img.src = e.target.result;
-            }
-            reader.readAsDataURL(event.target.files[0]);
+        function previewImage(event){
+            const img = document.getElementById('imagePreview');
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = 'block';
         }
 
         $(document).ready(function() {
@@ -115,7 +117,7 @@
                 // Content
                 let contentStr = $('textarea[name="content"]').val().trim();
                 if (contentStr) {
-                    let contentArray = contentStr.split('\\n').map(s => s.trim()).filter(s => s);
+                    let contentArray = contentStr.split('\n').map(s => s.trim()).filter(s => s);
                     $('form').append(`<input type="hidden" name="content" value='${JSON.stringify(contentArray)}'>`);
                     $('textarea[name="content"]').prop('disabled', true);
                 }
@@ -123,7 +125,7 @@
                 // Features
                 let featuresStr = $('textarea[name="features"]').val().trim();
                 if (featuresStr) {
-                    let featuresArray = featuresStr.split('\\n').map(s => s.trim()).filter(s => s);
+                    let featuresArray = featuresStr.split('\n').map(s => s.trim()).filter(s => s);
                     $('form').append(`<input type="hidden" name="features" value='${JSON.stringify(featuresArray)}'>`);
                     $('textarea[name="features"]').prop('disabled', true);
                 }
@@ -132,7 +134,7 @@
                 let specsStr = $('textarea[name="specs"]').val().trim();
                 if (specsStr) {
                     let specsObj = {};
-                    specsStr.split('\\n').forEach(line => {
+                    specsStr.split('\n').forEach(line => {
                         let parts = line.split(':');
                         if (parts.length === 2) {
                             specsObj[parts[0].trim()] = parts[1].trim();

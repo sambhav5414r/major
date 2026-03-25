@@ -149,32 +149,52 @@
                     </a>
                 </li>
 
-                        <li class="nav-item {{ request()->routeIs('products.*') ? 'menu-open' : '' }}">
-                            <a href="#"
-                               class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-box-seam"></i>
-                                <p>
-                                    Products
-                                    <i class="nav-arrow bi bi-chevron-right"></i>
-                                </p>
+                <!-- Products -->
+                <li class="nav-item {{ request()->routeIs('products.*') ? 'menu-open' : '' }}">
+                    <a href="#"
+                       class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box-seam"></i>
+                        <p>
+                            Products
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('products.index') }}"
+                               class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}">
+                                <p>List All Products</p>
                             </a>
-                            <ul class="nav nav-treeview">
-                                <li class="nav-item">
-                                    <a href="{{ route('products.index') }}"
-                                       class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}">
-                                        <p>List All Products</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('products.create') }}"
-                                       class="nav-link {{ request()->routeIs('products.create') ? 'active' : '' }}">
-                                        <p>Add New Product</p>
-                                    </a>
-                                </li>
-                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('products.create') }}"
+                               class="nav-link {{ request()->routeIs('products.create') ? 'active' : '' }}">
+                                <p>Add New Product</p>
+                            </a>
                         </li>
                     </ul>
                 </li>
+
+                <!-- Payments -->
+                <li class="nav-item {{ request()->routeIs('payments.*') ? 'menu-open' : '' }}">
+                    <a href="#"
+                       class="nav-link {{ request()->routeIs('payments.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-credit-card"></i>
+                        <p>
+                            Payments
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('payments.index') }}"
+                               class="nav-link {{ request()->routeIs('payments.index') ? 'active' : '' }}">
+                                <p>All Payments</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
 
             </ul>
         </nav>

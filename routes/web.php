@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FooterController;
 use App\Http\Controllers\HeaderController;
@@ -30,10 +31,12 @@ Route::prefix('/admin')->middleware(['auth'])->group(function () {
     Route::resource('footers', FooterController::class);
     Route::resource('contacts', \App\Http\Controllers\ContactController::class);
     Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+    Route::resource('payments', \App\Http\Controllers\Admin\PaymentController::class)->only(['index', 'show', 'destroy']);
+    Route::patch('payments/{payment}/status', [\App\Http\Controllers\Admin\PaymentController::class, 'updateStatus'])->name('payments.update-status');
 
 });
 
-Route::prefix('admin')->name('menu-items.')->group(function() {
+Route::prefix('admin')->name('menu-items.')->group(function () {
     Route::resource('menus.items', MenuItemController::class);
 });
 
@@ -51,6 +54,10 @@ Route::middleware('auth')->group(function () {
     Route::get('product-detail/{slug}', [ProductController::class, 'show'])->name('product-detail');
 });
 
+Route::post('payment/create-order', [PaymentController::class, 'createOrder'])->name('payment.create-order');
+Route::post('payment/verify', [PaymentController::class, 'verifyPayment'])->name('payment.verify');
+Route::get('payment/success', [PaymentController::class, 'success'])->name('payment.success');
+Route::get('payment/failed', [PaymentController::class, 'failed'])->name('payment.failed');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -60,16 +67,16 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-    Route::get('{slug}', function ($slug) {
-        $header = Header::isActive()->where('slug', $slug)->first();
-            if ($header) {
-                return view('pages.dynamic', compact('header'));
-            }
+Route::get('{slug}', function ($slug) {
+    $header = Header::isActive()->where('slug', $slug)->first();
+    if ($header) {
+        return view('pages.dynamic', compact('header'));
+    }
 
-            $footer = Footer::isActive()->where('slug', $slug)->first();
-            if ($footer) {
-                return view('pages.footer', compact('footer'));
-            }
+    $footer = Footer::isActive()->where('slug', $slug)->first();
+    if ($footer) {
+        return view('pages.footer', compact('footer'));
+    }
 
-            abort(404);
-    });
+    abort(404);
+});

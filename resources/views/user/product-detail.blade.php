@@ -81,12 +81,14 @@
                         <a href="{{ route('contact') }}" class="bg-[#F67325] hover:bg-[#D65F14] text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
                             <i class="fas fa-phone mr-2"></i> Get Quote
                         </a>
-                        <a href="#" class="bg-[#173152] hover:bg-[#192F51] text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
-                            <i class="fas fa-download mr-2"></i> Download Brochure
-                        </a>
                         <a href="{{ route('contact') }}" class="bg-white border-2 border-[#F67325] text-[#F67325] px-8 py-3.5 rounded-lg font-semibold hover:bg-[#F67325] hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
                             <i class="fas fa-calendar-alt mr-2"></i> Request Demo
                         </a>
+                        @if($product->price)
+                            <button onclick="openPaymentModal()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
+                                <i class="fas fa-credit-card mr-2"></i> Pay Now
+                            </button>
+                        @endif
                     </div>
 
                     <!-- Quick Features -->
@@ -312,4 +314,517 @@
             </div>
         </div>
     </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/60 z-[9999] hidden items-center justify-center overflow-y-auto py-4 px-2">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-auto my-4 md:my-8 max-h-[95vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#F67325] to-[#D65F14] text-white p-6 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold">Checkout</h3>
+                        <p class="text-white/80 text-sm mt-1">Complete your order securely</p>
+                    </div>
+                    <button onclick="closePaymentModal()" class="text-white/80 hover:text-white text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <!-- Order Summary -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6 border border-gray-200">
+                    <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-shopping-bag mr-2 text-[#F67325]"></i> Order Summary
+                    </h4>
+                    <div class="flex items-start gap-4">
+                        @if($product->image)
+                            <img src="{{ Storage::url($product->image) }}" alt="{{ $product->title }}"
+                                 class="w-20 h-20 object-cover rounded-lg">
+                        @else
+                            <div class="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-gray-400 text-2xl"></i>
+                            </div>
+                        @endif
+                        <div class="flex-1">
+                            <h5 class="font-semibold text-gray-800">{{ $product->title }}</h5>
+                            <p class="text-sm text-gray-500 mt-1">{{ Str::limit($product->description, 80) }}</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 mt-4 pt-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600">Product Price</span>
+                            <span class="text-gray-800">₹{{ number_format($product->price, 2) }}</span>
+                        </div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-600">Delivery</span>
+                            <span class="text-green-600 font-medium">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold mt-3 pt-3 border-t border-gray-200">
+                            <span class="text-gray-800">Total Amount</span>
+                            <span class="text-[#F67325]">₹{{ number_format($product->price, 2) }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="paymentForm" onsubmit="return initiatePayment(event)">
+                    @csrf
+                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+
+                    <!-- Contact Information -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="w-6 h-6 bg-[#F67325] text-white rounded-full text-sm flex items-center justify-center mr-2">1</span>
+                            Contact Information
+                        </h4>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="name" id="inputName" required minlength="2" maxlength="100"
+                                       placeholder="Enter your full name"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent transition-all">
+                                <small class="text-red-500 error-msg hidden" id="errorName"></small>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" id="inputEmail" required placeholder="your@email.com"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent transition-all">
+                                <small class="text-red-500 error-msg hidden" id="errorEmail"></small>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
+                                <div class="flex">
+                                    <span class="inline-flex items-center px-4 py-3 bg-gray-100 border border-r-0 border-gray-300 rounded-l-lg text-gray-600">
+                                        +91
+                                    </span>
+                                    <input type="tel" name="contact" id="inputContact" required minlength="10" maxlength="15"
+                                           placeholder="Enter 10-digit mobile number"
+                                           class="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent transition-all">
+                                </div>
+                                <small class="text-red-500 error-msg hidden" id="errorContact"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="w-6 h-6 bg-[#F67325] text-white rounded-full text-sm flex items-center justify-center mr-2">2</span>
+                            Delivery Address
+                        </h4>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Complete Address <span class="text-red-500">*</span></label>
+                            <textarea name="address" id="inputAddress" required minlength="10" maxlength="500" rows="3"
+                                      placeholder="Enter your complete delivery address including landmark, city, and PIN code"
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent transition-all resize-none"></textarea>
+                            <div class="flex justify-between mt-1">
+                                <small class="text-red-500 error-msg hidden" id="errorAddress"></small>
+                                <small class="text-gray-500 text-xs"><span id="addressCount">0</span>/500</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="w-6 h-6 bg-[#F67325] text-white rounded-full text-sm flex items-center justify-center mr-2">3</span>
+                            Payment Method
+                        </h4>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="payment-method-card selected cursor-pointer">
+                                <input type="radio" name="payment_method" value="upi" checked>
+                                <div class="payment-method-content">
+                                    <i class="fas fa-mobile-alt text-2xl mb-2 text-[#F67325]"></i>
+                                    <span class="font-medium">UPI</span>
+                                    <small class="block text-xs text-gray-500 mt-1">GPay, PhonePe, Paytm</small>
+                                </div>
+                            </label>
+
+                            <label class="payment-method-card cursor-pointer">
+                                <input type="radio" name="payment_method" value="card">
+                                <div class="payment-method-content">
+                                    <i class="fas fa-credit-card text-2xl mb-2 text-gray-500"></i>
+                                    <span class="font-medium">Credit/Debit Card</span>
+                                    <small class="block text-xs text-gray-500 mt-1">Visa, Mastercard, RuPay</small>
+                                </div>
+                            </label>
+
+                            <label class="payment-method-card cursor-pointer">
+                                <input type="radio" name="payment_method" value="netbanking">
+                                <div class="payment-method-content">
+                                    <i class="fas fa-university text-2xl mb-2 text-gray-500"></i>
+                                    <span class="font-medium">Net Banking</span>
+                                    <small class="block text-xs text-gray-500 mt-1">All Major Banks</small>
+                                </div>
+                            </label>
+
+                            <label class="payment-method-card cursor-pointer">
+                                <input type="radio" name="payment_method" value="wallet">
+                                <div class="payment-method-content">
+                                    <i class="fas fa-wallet text-2xl mb-2 text-gray-500"></i>
+                                    <span class="font-medium">Wallet</span>
+                                    <small class="block text-xs text-gray-500 mt-1">Paytm, Mobikwik</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="mb-6">
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" name="terms" id="termsCheckbox" required
+                                   class="w-5 h-5 mt-0.5 text-[#F67325] border-gray-300 rounded focus:ring-[#F67325]">
+                            <span class="ml-3 text-sm text-gray-600">
+                                I agree to the <a href="#" class="text-[#F67325] hover:underline">Terms & Conditions</a>
+                                and <a href="#" class="text-[#F67325] hover:underline">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Error Messages -->
+                    <div id="paymentErrors" class="hidden mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            <strong>Please fix the following errors:</strong>
+                        </div>
+                        <ul class="list-disc list-inside text-sm" id="errorList"></ul>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="payButton"
+                            class="w-full bg-gradient-to-r from-[#F67325] to-[#D65F14] hover:from-[#D65F14] hover:to-[#F67325] text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                        <i class="fas fa-lock"></i>
+                        <span id="payButtonText">Pay ₹{{ number_format($product->price, 2) }}</span>
+                    </button>
+                </form>
+
+                <!-- Security Badge -->
+                <div class="flex items-center justify-center gap-2 mt-6 text-gray-500 text-sm">
+                    <i class="fas fa-shield-alt text-green-500"></i>
+                    <span>100% Secure Payment - Your data is encrypted</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPaymentModal() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('paymentModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+            resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('paymentForm').reset();
+            document.querySelectorAll('.error-msg').forEach(el => {
+                el.textContent = '';
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+            document.getElementById('paymentErrors').classList.add('hidden');
+            document.getElementById('payButton').disabled = false;
+            document.getElementById('payButtonText').textContent = 'Pay ₹{{ number_format($product->price, 2) }}';
+            document.querySelectorAll('.payment-method-card').forEach(card => card.classList.remove('selected'));
+            document.querySelector('.payment-method-card input[value="upi"]').closest('.payment-method-card').classList.add('selected');
+        }
+
+        function validateForm() {
+            let isValid = true;
+            let errors = [];
+
+            const name = document.getElementById('inputName');
+            const email = document.getElementById('inputEmail');
+            const contact = document.getElementById('inputContact');
+            const address = document.getElementById('inputAddress');
+            const terms = document.getElementById('termsCheckbox');
+
+            document.querySelectorAll('.error-msg').forEach(el => {
+                el.textContent = '';
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+
+            if (!name.value.trim() || name.value.trim().length < 2) {
+                document.getElementById('errorName').textContent = 'Please enter a valid name (at least 2 characters)';
+                document.getElementById('errorName').classList.remove('hidden');
+                name.classList.add('border-red-500');
+                errors.push('Please enter your full name');
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('errorEmail').textContent = 'Please enter a valid email address';
+                document.getElementById('errorEmail').classList.remove('hidden');
+                email.classList.add('border-red-500');
+                errors.push('Please enter a valid email address');
+                isValid = false;
+            }
+
+            const phoneRegex = /^[0-9]{10,15}$/;
+            const cleanPhone = contact.value.replace(/[\s-]/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                document.getElementById('errorContact').textContent = 'Please enter a valid 10-digit phone number';
+                document.getElementById('errorContact').classList.remove('hidden');
+                contact.classList.add('border-red-500');
+                errors.push('Please enter a valid phone number');
+                isValid = false;
+            }
+
+            if (!address.value.trim() || address.value.trim().length < 10) {
+                document.getElementById('errorAddress').textContent = 'Please enter a complete address (at least 10 characters)';
+                document.getElementById('errorAddress').classList.remove('hidden');
+                address.classList.add('border-red-500');
+                errors.push('Please enter your complete delivery address');
+                isValid = false;
+            }
+
+            if (!terms.checked) {
+                errors.push('Please accept the Terms & Conditions');
+                isValid = false;
+            }
+
+            if (errors.length > 0) {
+                const errorList = document.getElementById('errorList');
+                errorList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+                document.getElementById('paymentErrors').classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        async function initiatePayment(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return false;
+            }
+
+            const form = document.getElementById('paymentForm');
+            const formData = new FormData(form);
+            const errorsDiv = document.getElementById('paymentErrors');
+            const payButton = document.getElementById('payButton');
+            const payButtonText = document.getElementById('payButtonText');
+
+            errorsDiv.classList.add('hidden');
+            payButton.disabled = true;
+            payButtonText.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+
+            try {
+                const response = await fetch('{{ route("payment.create-order") }}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': formData.get('_token'),
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        product_id: formData.get('product_id'),
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        contact: formData.get('contact'),
+                        address: formData.get('address'),
+                        payment_method: formData.get('payment_method'),
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.errors || !response.ok) {
+                    let errorMessages = [];
+                    if (data.errors) {
+                        for (const [field, messages] of Object.entries(data.errors)) {
+                            const errorEl = document.getElementById('error' + field.charAt(0).toUpperCase() + field.slice(1));
+                            if (errorEl) {
+                                errorEl.textContent = messages[0];
+                                errorEl.classList.remove('hidden');
+                            }
+                            const inputEl = document.getElementById('input' + field.charAt(0).toUpperCase() + field.slice(1));
+                            if (inputEl) {
+                                inputEl.classList.add('border-red-500');
+                            }
+                            errorMessages.push(messages[0]);
+                        }
+                    }
+                    if (!response.ok) {
+                        errorMessages.push(data.error || 'Something went wrong');
+                    }
+                    const errorList = document.getElementById('errorList');
+                    errorList.innerHTML = errorMessages.map(e => `<li>${e}</li>`).join('');
+                    errorsDiv.classList.remove('hidden');
+                    payButton.disabled = false;
+                    payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
+                    return false;
+                }
+
+                if (data.demo_mode) {
+                    closePaymentModal();
+                    window.location.href = '{{ route("payment.success") }}';
+                    return false;
+                }
+
+                const options = {
+                    key: '{{ config("services.razorpay.key_id") }}',
+                    amount: data.amount,
+                    currency: data.currency,
+                    name: 'VERTEX Enterprise',
+                    description: '{{ $product->title }}',
+                    order_id: data.order_id,
+                    prefill: {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        contact: formData.get('contact'),
+                    },
+                    theme: {
+                        color: '#F67325',
+                    },
+                    handler: async function(response) {
+                        await verifyPayment(response);
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            payButton.disabled = false;
+                            payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function() {
+                    window.location.href = '{{ route("payment.failed") }}';
+                });
+                rzp.open();
+
+            } catch (error) {
+                const errorList = document.getElementById('errorList');
+                errorList.innerHTML = '<li>Something went wrong. Please try again.</li>';
+                errorsDiv.classList.remove('hidden');
+                payButton.disabled = false;
+                payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
+            }
+
+            return false;
+        }
+
+        async function verifyPayment(response) {
+            const formData = new FormData();
+            formData.append('_token', '{{ csrf_token() }}');
+            formData.append('razorpay_payment_id', response.razorpay_payment_id);
+            formData.append('razorpay_order_id', response.razorpay_order_id);
+            formData.append('razorpay_signature', response.razorpay_signature);
+
+            try {
+                const verifyResponse = await fetch('{{ route("payment.verify") }}', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const verifyData = await verifyResponse.json();
+
+                if (verifyData.success) {
+                    window.location.href = '{{ route("payment.success") }}';
+                } else {
+                    window.location.href = '{{ route("payment.failed") }}';
+                }
+            } catch (error) {
+                window.location.href = '{{ route("payment.failed") }}';
+            }
+        }
+
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentModal();
+            }
+        });
+
+        document.querySelectorAll('.payment-method-card input').forEach(input => {
+            input.addEventListener('change', function() {
+                document.querySelectorAll('.payment-method-card').forEach(card => {
+                    card.classList.remove('selected');
+                    card.querySelector('i').classList.remove('text-[#F67325]');
+                    card.querySelector('i').classList.add('text-gray-500');
+                });
+                this.closest('.payment-method-card').classList.add('selected');
+                this.closest('.payment-method-card').querySelector('i').classList.remove('text-gray-500');
+                this.closest('.payment-method-card').querySelector('i').classList.add('text-[#F67325]');
+            });
+        });
+
+        document.getElementById('inputAddress').addEventListener('input', function() {
+            document.getElementById('addressCount').textContent = this.value.length;
+        });
+    </script>
+    <style>
+        #paymentModal::-webkit-scrollbar {
+            width: 8px;
+        }
+        #paymentModal::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        #paymentModal::-webkit-scrollbar-thumb {
+            background: #F67325;
+            border-radius: 4px;
+        }
+        #paymentModal > div:first-child::-webkit-scrollbar {
+            width: 8px;
+        }
+        #paymentModal > div:first-child::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        #paymentModal > div:first-child::-webkit-scrollbar-thumb {
+            background: #F67325;
+            border-radius: 4px;
+        }
+        .payment-method-card {
+            cursor: pointer;
+            display: block;
+        }
+        .payment-method-card input {
+            display: none;
+        }
+        .payment-method-content {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+        .payment-method-content i {
+            font-size: 24px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+        .payment-method-content span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        .payment-method-card.selected .payment-method-content {
+            border-color: #F67325;
+            background: #fff7ed;
+        }
+        .payment-method-card.selected .payment-method-content i {
+            color: #F67325;
+        }
+        .payment-method-card:hover .payment-method-content {
+            border-color: #F67325;
+        }
+        .border-red-500 {
+            border-color: #ef4444 !important;
+        }
+    </style>
 </x-guest-layout>
