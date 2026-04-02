@@ -8,23 +8,27 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View as FacadesView;
-use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
+        $showDeleted = $request->input('view') === 'deleted';
         $query = Product::query()->latest();
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%");
             });
         }
 
@@ -35,14 +39,14 @@ class ProductController extends Controller
         $products = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.product.list', compact('products'))->render();
+            $html = FacadesView::make('admin.pages.product.list', compact('products', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.product.index', compact('products'));
+        return view('admin.pages.product.index', compact('products', 'showDeleted'));
     }
 
     /**
@@ -50,7 +54,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -62,7 +66,7 @@ class ProductController extends Controller
      */
     public function store(ProductRequest $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -81,7 +85,7 @@ class ProductController extends Controller
 
         Product::create($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Product created successfully');
     }
 
@@ -90,7 +94,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -120,7 +124,7 @@ class ProductController extends Controller
 
         $product->update($data);
 
-        return redirect()->route('products.index')
+        return redirect()->route('admin.products.index')
             ->with('success', 'Product updated successfully');
     }
 
@@ -129,12 +133,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
-        }
-
-        if ($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
         }
 
         $product->delete();
@@ -142,16 +142,49 @@ class ProductController extends Controller
         return back()->with('success', 'Product deleted successfully');
     }
 
+    public function restore($productId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        Product::onlyTrashed()->findOrFail($productId)->restore();
+
+        return back()->with('success', 'Product recovered successfully');
+    }
+
+    public function forceDelete($productId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        $product = Product::onlyTrashed()->findOrFail($productId);
+
+        if ($product->image && Storage::disk('public')->exists($product->image)) {
+            Storage::disk('public')->delete($product->image);
+        }
+
+        $product->forceDelete();
+
+        return back()->with('success', 'Product permanently deleted');
+    }
+
     private function parseArray(?string $input): array
     {
-        if (!$input) return [];
+        if (! $input) {
+            return [];
+        }
+
         return array_filter(array_map('trim', explode("\n", $input)));
     }
 
     private function parseSpecs(?string $input): array
     {
         $specs = [];
-        if (!$input) return $specs;
+        if (! $input) {
+            return $specs;
+        }
         foreach (explode("\n", $input) as $line) {
             $parts = explode(':', $line, 2);
             if (count($parts) === 2) {
@@ -161,6 +194,7 @@ class ProductController extends Controller
                 }
             }
         }
+
         return $specs;
     }
 }

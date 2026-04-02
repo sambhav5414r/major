@@ -1,93 +1,64 @@
-<x-admin-layout title="Products">
+@extends('components.admin-layout')
 
-    <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="card-title mb-0">All Products</h3>
+@section('title', 'Products')
 
-            <div class="d-flex gap-2 ms-auto align-items-center">
-                <input type="text" id="search" class="form-control form-control-sm" placeholder="Search product..." style="width: 200px">
+@section('content')
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="fw-bold mb-1" style="color: var(--primary);">Products</h3>
+        <p class="text-muted mb-0 small">Manage your product catalog</p>
+    </div>
+    <a href="{{ route('admin.products.create') }}" class="btn text-white" style="background: var(--primary);">
+        <i class="fas fa-plus me-2"></i> Add Product
+    </a>
+</div>
 
-                <select id="status" class="form-select form-select-sm" style="width: 160px">
-                    <option value="">Select Status</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                </select>
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
 
-                <a href="{{ route('products.create') }}" class="btn btn-primary btn-sm">
-                    + Add Product
-                </a>
-            </div>
-        </div>
-
-        <div class="card-body table-responsive">
-            <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>#</th>
-                        <th>Image</th>
-                        <th>Title</th>
-                        <th>Description</th>
-                        <th>Price (₹)</th>
-                    <th>Status</th>
-                    <th width="140">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="productTable">
-                    @include('admin.pages.product.list', ['products' => $products])
-                </tbody>
-            </table>
+<div class="stat-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="btn-group" role="group" aria-label="Product view switch">
+            <a href="{{ route('admin.products.index') }}" class="btn {{ $showDeleted ? 'btn-outline-secondary' : 'btn-primary' }}">Active</a>
+            <a href="{{ route('admin.products.index', ['view' => 'deleted']) }}" class="btn {{ $showDeleted ? 'btn-primary' : 'btn-outline-secondary' }}">Deleted</a>
         </div>
     </div>
+    <form method="GET" action="{{ route('admin.products.index') }}" class="mb-3" data-live-search>
+        @if($showDeleted)
+            <input type="hidden" name="view" value="deleted">
+        @endif
+        <div class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Search products..." value="{{ request('search') }}">
+            <select name="status" class="form-select" style="width: 150px;">
+                <option value="">All Status</option>
+                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+            <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
 
-    @push('scripts')
-        <script>
-            $(document).ready(function() {
-
-                let timer = null;
-
-                function fetchProducts() {
-                    $.ajax({
-                        url: "{{ route('products.index') }}",
-                        type: "GET",
-                        data: {
-                            search: $('#search').val(),
-                            status: $('#status').val()
-                        },
-                        success: function(response) {
-                            $('#productTable').html(response.html);
-                        }
-                    });
-                }
-
-                $('#search').on('keyup', function() {
-                    clearTimeout(timer);
-                    timer = setTimeout(fetchProducts, 300);
-                });
-
-                $('#status').on('change', fetchProducts);
-
-                $(document).on('click', '.btn-delete', function(e) {
-                    e.preventDefault();
-                    let form = $(this).closest('form');
-
-                    Swal.fire({
-                        title: 'Delete Product?',
-                        text: 'This action cannot be undone!',
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#6c757d',
-                        confirmButtonText: 'Yes'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
-                });
-
-            });
-        </script>
-    @endpush
-
-</x-admin-layout>
-
+    <div class="table-responsive">
+        <table class="table table-modern mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th width="150">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @include('admin.pages.product.list', ['products' => $products, 'showDeleted' => $showDeleted])
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection

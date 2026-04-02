@@ -15,7 +15,12 @@ class MenuItemController extends Controller
         if (!auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
+        $showDeleted = $request->input('view') === 'deleted';
         $query = $menu->allItems()->orderBy('sort_order', 'asc');
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->search);
@@ -32,14 +37,14 @@ class MenuItemController extends Controller
         $items = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.menus.menu-items.partials.table', compact('items', 'menu'))->render();
+            $html = FacadesView::make('admin.pages.menus.menu-items.partials.table', compact('items', 'menu', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.menus.menu-items.index', compact('menu', 'items'));
+        return view('admin.pages.menus.menu-items.index', compact('menu', 'items', 'showDeleted'));
     }
 
     /**
@@ -94,5 +99,21 @@ class MenuItemController extends Controller
         $item->delete();
 
         return back()->with('success', 'Menu item deleted successfully');
+    }
+
+    public function restore($menuId, $itemId)
+    {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        $menu = Menu::findOrFail($menuId);
+
+        MenuItem::onlyTrashed()
+            ->where('menu_id', $menu->id)
+            ->findOrFail($itemId)
+            ->restore();
+
+        return back()->with('success', 'Menu item recovered successfully');
     }
 }

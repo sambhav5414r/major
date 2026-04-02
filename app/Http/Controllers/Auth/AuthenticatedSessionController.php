@@ -16,9 +16,12 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): mixed
     {
-        if(Auth::check())
-        {
-            return redirect()->route('admin.dashboard');
+        if (Auth::check()) {
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('home');
         }
 
         return view('admin.auth.login');
@@ -35,7 +38,7 @@ class AuthenticatedSessionController extends Controller
 
         $user = Auth::user();
         if ($user->role === 'admin') {
-            return redirect()->intended(route('admin.dashboard', absolute: false));
+            return redirect()->route('admin.dashboard');
         }
 
         return redirect()->intended(route('home', absolute: false));

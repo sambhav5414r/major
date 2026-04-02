@@ -5,7 +5,7 @@
         <!-- Background Image -->
         <div class="absolute inset-0 opacity-10">
             <div class="absolute inset-0"
-                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('resources/assets/images/about-hero.png') }}');
+                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('assets/images/about-hero.png') }}');
                     background-size: cover;
                     background-position: center;">
             </div>
@@ -47,7 +47,7 @@
 
         <div class="container mx-auto px-4 relative z-10">
             <!-- Section Header -->
-            <div class="text-center mb-16 animate-on-scroll">
+            <div class="text-center mb-16" data-aos="fade-up">
                 <span class="inline-block text-[#F67325] font-semibold text-sm uppercase tracking-wider mb-4">Get In
                     Touch</span>
                 <h2 class="text-4xl md:text-5xl font-extrabold text-[#173152] mb-6">Let's Start a Conversation</h2>
@@ -57,7 +57,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
                 <!-- Contact Form -->
-                <div class="animate-on-scroll">
+                <div data-aos="fade-right">
                     <div
                         class="bg-white rounded-2xl shadow-xl p-8 md:p-10 border border-gray-100 hover:shadow-2xl transition-all duration-300">
                         <div class="flex items-center mb-8">
@@ -142,7 +142,7 @@
                             </div>
 
                             <button type="submit"
-                                class="w-full bg-[#F67325] hover:bg-[#D65F14] text-white py-3.5 px-8 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center group">
+                                class="w-full bg-[#F67325] hover:bg-[#D65F14] text-white py-3.5 px-8 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center group pulse-primary">
                                 <span>Send Message</span>
                                 <i
                                     class="fas fa-arrow-right ml-3 transform group-hover:translate-x-1 transition-transform"></i>
@@ -152,12 +152,12 @@
                 </div>
 
                 <!-- Contact Information -->
-                <div class="space-y-6 animate-on-scroll">
+                <div class="space-y-6" data-aos="fade-left">
                     <!-- Contact Info Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 mb-6">
                         <!-- Address Card -->
                         <div
-                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2 overflow-hidden">
+                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover-lift overflow-hidden">
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-[#F67325]/3 to-[#173152]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
                             </div>
@@ -170,19 +170,20 @@
                                     <h3
                                         class="text-xl font-bold text-[#173152] mb-3 group-hover:text-[#F67325] transition-colors duration-300">
                                         Our Location</h3>
-                                    <p class="text-gray-600 leading-relaxed text-sm">
-                                        105, Amrut Udhyog Nagar,<br>
-                                        Laskana, Kamrej,<br>
-                                        Surat - 394185,<br>
-                                        Gujarat, India
-                                    </p>
+                                    <a href="https://www.google.com/maps/dir/?api=1&destination=Sutex+Bank+College+of+Computer+Applications+and+Science,Dilip+Nagar,Amroli,Surat,Gujarat" target="_blank" class="text-gray-600 hover:text-[#F67325] transition-colors duration-300 text-sm">
+                                        Sutex Bank College of Computer Applications & Science,<br>
+                                        Dilip Nagar, Amroli,<br>
+                                        Surat,<br>
+                                        Gujarat
+                                        <span class="text-[#F67325] text-xs block mt-1"><i class="fas fa-directions mr-1"></i>Get Directions</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Phone Card -->
                         <div
-                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2 overflow-hidden">
+                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover-lift overflow-hidden">
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-[#F67325]/3 to-[#173152]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
                             </div>
@@ -195,11 +196,20 @@
                                     <h3
                                         class="text-xl font-bold text-[#173152] mb-3 group-hover:text-[#F67325] transition-colors duration-300">
                                         Phone Number</h3>
-                                    <a href="tel:+918128148645"
+                                    <script>
+function openPhone() {
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        window.location.href = 'tel:+918128148645';
+    } else {
+        window.open('https://wa.me/918128148645', '_blank');
+    }
+}
+</script>
+                                    <a href="javascript:void(0)" onclick="openPhone()"
                                         class="text-gray-600 hover:text-[#F67325] transition-colors duration-300 font-semibold text-lg block">
                                         +91 8128148645
                                     </a>
-                                    <p class="text-gray-500 text-xs mt-1">Available 24/7</p>
+                                    <p class="text-gray-500 text-xs mt-1">Click to Call / WhatsApp</p>
                                 </div>
                             </div>
                         </div>
@@ -209,7 +219,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 mb-6">
                         <!-- Email Card -->
                         <div
-                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2 overflow-hidden">
+                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover-lift overflow-hidden">
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-[#F67325]/3 to-[#173152]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
                             </div>
@@ -222,7 +232,7 @@
                                     <h3
                                         class="text-xl font-bold text-[#173152] mb-3 group-hover:text-[#F67325] transition-colors duration-300">
                                         Email Address</h3>
-                                    <a href="mailto:hello.vertexenterprise@gmail.com"
+                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hello.vertexenterprise@gmail.com" target="_blank"
                                         class="text-gray-600 hover:text-[#F67325] transition-colors duration-300 text-sm break-all">
                                         hello.vertexenterprise@gmail.com
                                     </a>
@@ -232,7 +242,7 @@
 
                         <!-- GST Card -->
                         <div
-                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2 overflow-hidden">
+                            class="relative bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-2xl transition-all duration-300 group hover-lift overflow-hidden">
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-[#F67325]/3 to-[#173152]/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
                             </div>
@@ -253,7 +263,7 @@
 
                     <!-- Business Hours Card -->
                     <div
-                        class="bg-gradient-to-br from-[#173152] via-[#192F51] to-[#173152] text-white rounded-2xl shadow-2xl p-8 relative overflow-hidden">
+                        class="bg-gradient-to-br from-[#173152] via-[#192F51] to-[#173152] text-white rounded-2xl shadow-2xl p-8 relative overflow-hidden hover-glitter">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
                         <div class="absolute bottom-0 left-0 w-32 h-32 bg-[#F67325]/10 rounded-full blur-2xl"></div>
                         <div class="relative z-10">
@@ -292,7 +302,7 @@
 
                     <!-- Quick Action Buttons -->
                     <div class="grid grid-cols-2 gap-4">
-                        <a href="tel:+918128148645"
+                        <a href="https://wa.me/918128148645" target="_blank"
                             class="bg-white rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-[#F67325]">
                             <div
                                 class="w-12 h-12 bg-[#F67325]/10 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#F67325] transition-colors">
@@ -302,7 +312,7 @@
                                 class="text-sm font-semibold text-[#173152] group-hover:text-[#F67325] transition-colors">
                                 Call Now</p>
                         </a>
-                        <a href="mailto:hello.vertexenterprise@gmail.com"
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hello.vertexenterprise@gmail.com" target="_blank"
                             class="bg-white rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-[#F67325]">
                             <div
                                 class="w-12 h-12 bg-[#F67325]/10 rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:bg-[#F67325] transition-colors">
@@ -325,19 +335,22 @@
         <div class="absolute bottom-0 right-0 w-64 h-64 bg-[#173152]/5 rounded-full blur-3xl"></div>
 
         <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-12 animate-on-scroll">
+            <div class="text-center mb-12" data-aos="fade-up">
                 <span
                     class="inline-block text-[#F67325] font-semibold text-sm uppercase tracking-wider mb-4">Location</span>
                 <h2 class="text-4xl md:text-5xl font-extrabold text-[#173152] mb-4">Find Us on Map</h2>
                 <p class="text-gray-600 text-lg max-w-2xl mx-auto">Visit our manufacturing facility or get directions
                     to our location</p>
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white animate-on-scroll">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.5!2d72.8!3d21.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDEyJzAwLjAiTiA3MsKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
-                    width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" class="w-full">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white" data-aos="zoom-in">
+<iframe 
+                    src="https://maps.google.com/maps?q=Sutex%20Bank%20College%20of%20Computer%20Applications%20and%20Science%20Amroli%20Surat&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" class="w-full h-[400px]">
                 </iframe>
+                <a href="https://www.google.com/maps/dir//Sutex+Bank+College+of+Computer+Applications+and+Science+Amroli+Surat" target="_blank" class="text-[#F67325] text-sm font-semibold mt-2 inline-block hover:underline">
+                    <i class="fas fa-directions mr-1"></i> Get Directions
+                </a>
             </div>
         </div>
     </section>

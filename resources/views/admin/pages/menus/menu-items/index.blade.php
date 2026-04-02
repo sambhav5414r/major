@@ -3,6 +3,10 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h3 class="card-title">Menu Items for "{{ $menu->title }}"</h3>
             <div class="d-flex gap-2 ms-auto align-items-center">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Menu item view switch">
+                    <a href="{{ route('menu-items.menus.items.index', $menu) }}" class="btn {{ $showDeleted ? 'btn-outline-secondary' : 'btn-primary' }}">Active</a>
+                    <a href="{{ route('menu-items.menus.items.index', [$menu, 'view' => 'deleted']) }}" class="btn {{ $showDeleted ? 'btn-primary' : 'btn-outline-secondary' }}">Deleted</a>
+                </div>
                 <input type="text" id="search" class="form-control form-control-sm" placeholder="Search items..."
                     style="width: 200px">
 
@@ -33,7 +37,7 @@
                 </thead>
 
                 <tbody id="itemsTable">
-                    @include('admin.pages.menus.menu-items.partials.table', ['items' => $items, 'menu' => $menu])
+                    @include('admin.pages.menus.menu-items.partials.table', ['items' => $items, 'menu' => $menu, 'showDeleted' => $showDeleted])
                 </tbody>
             </table>
         </div>
@@ -52,7 +56,8 @@
                         type: "GET",
                         data: {
                             search: $('#search').val(),
-                            status: $('#status').val()
+                            status: $('#status').val(),
+                            view: "{{ $showDeleted ? 'deleted' : 'active' }}"
                         },
                         success: function(response) {
                             $('#itemsTable').html(response.html);

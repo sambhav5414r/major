@@ -1,184 +1,115 @@
-<x-admin-layout title="{{ isset($footer) ? 'Edit Footer' : 'Create Footer' }}">
-    <div class="card mb-4">
-        <div class="card-header">
-            <h3 class="card-title">
-                {{ isset($footer) ? 'Edit Footer Section' : 'Create Footer Section' }}
-            </h3>
-        </div>
+@extends('components.admin-layout')
 
-        <div class="card-body">
-            <form method="POST" action="{{ isset($footer) ? route('footers.update', $footer) : route('footers.store') }}">
-                @csrf
-                @isset($footer)
-                    @method('PUT')
-                @endisset
+@section('title', isset($footer) ? 'Edit Footer' : 'Add Footer')
 
-                {{-- Title --}}
+@section('content')
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="fw-bold mb-1" style="color: var(--primary);">
+            <i class="fas fa-shoe-prints me-2"></i>{{ isset($footer) ? 'Edit Footer' : 'Add Footer' }}
+        </h3>
+    </div>
+</div>
+
+<div class="stat-card">
+    <form method="POST" action="{{ isset($footer) ? route('admin.footers.update', $footer) : route('admin.footers.store') }}">
+        @csrf
+        @isset($footer) @method('PUT') @endisset
+
+        <div class="row">
+            <div class="col-md-6">
                 <div class="mb-3">
-                    <label class="form-label">Title</label>
+                    <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
                     <input type="text" name="title" class="form-control" value="{{ old('title', $footer->title ?? '') }}">
-                    @error('title')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    @error('title') <p class="text-danger small">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Slug --}}
                 <div class="mb-3">
-                    <label class="form-label">Slug</label>
-                    <input type="text" name="slug" class="form-control" value="{{ old('slug', $footer->slug ?? '') }}">
-                    @error('slug')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    <label class="form-label fw-medium">Slug</label>
+                    <input type="text" name="slug" class="form-control" placeholder="contact-us" value="{{ old('slug', $footer->slug ?? '') }}">
+                    @error('slug') <p class="text-danger small">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Description --}}
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea name="description" rows="3" class="form-control">{{ old('description', $footer->description ?? '') }}</textarea>
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Description</label>
+                    <textarea name="description" rows="4" class="form-control">{{ old('description', $footer->description ?? '') }}</textarea>
                 </div>
+            </div>
 
-                {{-- LINKS --}}
-                @php
-                    $links = old('links', $footer->links ?? [[]]);
-                @endphp
-
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Quick Links</label>
+                @php $links = old('links', $footer->links ?? [[]]); @endphp
                 <div id="linksWrapper">
-                    @foreach ($links as $link)
+                    @foreach($links as $link)
                         <div class="row g-2 mb-2 link-row">
-                            <div class="col-md-4">
-                                <input type="text" name="link_title[]" class="form-control" placeholder="Link Title"
-                                    value="{{ $link['title'] ?? '' }}">
+                            <div class="col-4">
+                                <input type="text" name="link_title[]" class="form-control" placeholder="Title" value="{{ $link['title'] ?? '' }}">
                             </div>
-                            <div class="col-md-4">
-                                <input type="text" name="link_url[]" class="form-control" placeholder="Link URL"
-                                    value="{{ $link['url'] ?? '' }}">
+                            <div class="col-4">
+                                <input type="text" name="link_url[]" class="form-control" placeholder="URL" value="{{ $link['url'] ?? '' }}">
                             </div>
-                            <div class="col-md-3">
-                                <input type="text" name="link_class[]" class="form-control" placeholder="Link Class"
-                                    value="{{ $link['class'] ?? '' }}">
+                            <div class="col-3">
+                                <input type="text" name="link_class[]" class="form-control" placeholder="Class" value="{{ $link['class'] ?? '' }}">
                             </div>
-                            <div class="col-md-1"></div>
+                            <div class="col-1"></div>
                         </div>
                     @endforeach
                 </div>
 
-                {{-- Status --}}
-                <div class="form-check mb-3">
-                    <input type="hidden" name="status" value="0">
-                    <input type="checkbox" class="form-check-input" name="status" value="1"
-                        @checked(old('status', $footer->status ?? true))>
-                    <label class="form-check-label">Active</label>
-                </div>
-
-                {{-- Actions --}}
-                <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('footers.index') }}" class="btn btn-secondary">
-                        Back
-                    </a>
-                    <button class="btn btn-primary">
-                        {{ isset($footer) ? 'Update' : 'Save' }}
-                    </button>
-                </div>
-
-            </form>
-        </div>
-    </div>
-
-    @push('scripts')
-        <script>
-            let linkIndex = {{ count($links) > 0 ? count($links) : 0 }};
-
-            function updateLinkButtons() {
-                const rows = $('#linksWrapper .link-row');
-
-                if (rows.length === 0) {
-                    $('#linksWrapper').append(`
-                        <div class="row g-2 mb-2 link-row">
-                            <div class="col-md-4">
-                                <input type="text" name="link_title[]" class="form-control" placeholder="Link Title">
-                            </div>
-                            <div class="col-md-4">
-                                <input type="text" name="link_url[]" class="form-control" placeholder="Link URL">
-                            </div>
-                            <div class="col-md-3">
-                                <input type="text" name="link_class[]" class="form-control" placeholder="Link Class">
-                            </div>
-                            <div class="col-md-1">
-                                <button type="button" class="btn btn-sm btn-danger remove-link">-</button>
-                            </div>
-                        </div>
-                    `);
-                    linkIndex++;
-                    return;
-                }
-
-                rows.each(function(index) {
-                    const btnCell = $(this).find('.col-md-1');
-                    btnCell.empty();
-
-                    if (index === 0) {
-                        btnCell.append('<button type="button" class="btn btn-sm btn-primary add-link">+</button>');
-                    } else {
-                        btnCell.append('<button type="button" class="btn btn-sm btn-danger remove-link">-</button>');
-                    }
-                });
-            }
-
-            $(document).on('click', '.add-link', function() {
-                let hasError = false;
-
-                $('#linksWrapper .link-row').each(function() {
-
-                    const titleInput = $(this).find('input[name="link_title[]"]');
-                    const urlInput = $(this).find('input[name="link_url[]"]');
-
-                    titleInput.removeClass('is-invalid');
-                    urlInput.removeClass('is-invalid');
-                    $(this).find('.invalid-feedback').remove();
-
-                    if (titleInput.val().trim() === '') {
-                        titleInput.addClass('is-invalid');
-                        titleInput.after('<div class="invalid-feedback">Link title is required</div>');
-                        hasError = true;
-                    }
-
-                    if (urlInput.val().trim() === '') {
-                        urlInput.addClass('is-invalid');
-                        urlInput.after('<div class="invalid-feedback">Link URL is required</div>');
-                        hasError = true;
-                    }
-                });
-
-                if (hasError) return;
-
-                $('#linksWrapper').append(`
-                    <div class="row g-2 mb-2 link-row">
-                        <div class="col-md-4">
-                            <input type="text" name="link_title[]" class="form-control" placeholder="Link Title">
-                        </div>
-                        <div class="col-md-4">
-                            <input type="text" name="link_url[]" class="form-control" placeholder="Link URL">
-                        </div>
-                        <div class="col-md-3">
-                            <input type="text" name="link_class[]" class="form-control" placeholder="Link Class">
-                        </div>
-                        <div class="col-md-1">
-                            <button type="button" class="btn btn-sm btn-danger remove-link">-</button>
-                        </div>
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input type="hidden" name="status" value="0">
+                        <input type="checkbox" name="status" value="1" class="form-check-input" @checked(old('status', $footer->status ?? true))>
+                        <label class="form-check-label">Active</label>
                     </div>
-                `);
+                </div>
+            </div>
+        </div>
 
-                linkIndex++;
-                updateLinkButtons();
-            });
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.footers.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn text-white" style="background: var(--primary);">
+                <i class="fas fa-save me-2"></i>{{ isset($footer) ? 'Update' : 'Save' }}
+            </button>
+        </div>
+    </form>
+</div>
 
-            $(document).on('click', '.remove-link', function() {
-                $(this).closest('.link-row').remove();
-                updateLinkButtons();
-            });
+@push('scripts')
+<script>
+let linkIndex = {{ count($links) > 0 ? count($links) : 0 }};
 
-            updateLinkButtons();
-        </script>
-    @endpush
+function updateLinkButtons() {
+    const rows = $('#linksWrapper .link-row');
+    rows.each(function(index){
+        const btnCell = $(this).find('.col-1');
+        btnCell.empty();
+        if(index === 0){
+            btnCell.html('<button type="button" class="btn btn-sm btn-primary add-link"><i class="fas fa-plus"></i></button>');
+        } else {
+            btnCell.html('<button type="button" class="btn btn-sm btn-danger remove-link"><i class="fas fa-minus"></i></button>');
+        }
+    });
+}
 
-</x-admin-layout>
+$(document).on('click', '.add-link', function(){
+    $('#linksWrapper').append(`
+        <div class="row g-2 mb-2 link-row">
+            <div class="col-4"><input type="text" name="link_title[]" class="form-control" placeholder="Title"></div>
+            <div class="col-4"><input type="text" name="link_url[]" class="form-control" placeholder="URL"></div>
+            <div class="col-3"><input type="text" name="link_class[]" class="form-control" placeholder="Class"></div>
+            <div class="col-1"><button type="button" class="btn btn-sm btn-danger remove-link"><i class="fas fa-minus"></i></button></div>
+        </div>
+    `);
+    updateLinkButtons();
+});
+
+$(document).on('click', '.remove-link', function(){
+    $(this).closest('.link-row').remove();
+    updateLinkButtons();
+});
+
+updateLinkButtons();
+</script>
+@endpush
+@endsection

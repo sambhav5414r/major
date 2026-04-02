@@ -1,0 +1,52 @@
+[
+    {
+        "id": 3,
+        "title": "Products",
+        "url": "products",
+        "class": "text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group",
+        "sort_order": 2,
+        "is_active": 1,
+        "created_at": "2026-03-26T17:09:30.000000Z",
+        "updated_at": "2026-03-28T03:44:38.000000Z"
+    },
+    {
+        "id": 4,
+        "title": "Gallery",
+        "url": "gallery",
+        "class": "text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group",
+        "sort_order": 3,
+        "is_active": 1,
+        "created_at": "2026-03-26T17:09:30.000000Z",
+        "updated_at": "2026-03-28T03:44:38.000000Z"
+    },
+    {
+        "id": 5,
+        "title": "Support",
+        "url": null,
+        "class": "text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group",
+        "sort_order": 4,
+        "is_active": 1,
+        "created_at": "2026-03-26T17:09:30.000000Z",
+        "updated_at": "2026-03-28T03:44:38.000000Z"
+    },
+    {
+        "id": 6,
+        "title": "Contact Us",
+        "url": "contact",
+        "class": "\tblock bg-[#F67325] text-white px-6 py-3 rounded-lg hover:bg-[#D65F14] transition-all duration-300 text-center font-semibold\n                                                                        shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 mt-2",
+        "sort_order": 5,
+        "is_active": 1,
+        "created_at": "2026-03-26T17:09:30.000000Z",
+        "updated_at": "2026-03-28T03:44:38.000000Z"
+    },
+    {
+        "id": 8,
+        "title": "About Us",
+        "url": "about",
+        "class": "text-[#173152] font-semibold hover:text-[#F67325] transition-colors duration-300 relative group",
+        "sort_order": 1,
+        "is_active": 1,
+        "created_at": "2026-03-28T03:44:38.000000Z",
+        "updated_at": "2026-03-28T03:44:38.000000Z"
+    }
+]

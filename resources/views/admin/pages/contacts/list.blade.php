@@ -1,61 +1,60 @@
 @forelse($contacts as $index => $contact)
-    <tr>
-        <td>{{ $contacts->firstItem() + $index }}</td>
-
-        <td><strong>{{ $contact->name }}</strong></td>
-        <td>
-            <a href="mailto:{{ $contact->email }}" class="text-decoration-none">
-                {{ $contact->email }}
-            </a>
-        </td>
-        <td>
-            <a href="tel:{{ $contact->phone }}" class="text-decoration-none">
-                {{ $contact->phone }}
-            </a>
-        </td>
-        <td>{{ $contact->subject ?? 'General Inquiry' }}</td>
-        <td>{{ $contact->created_at->format('M d, Y H:i') }}</td>
-
-        <td>
-            @if ($contact->is_read)
-                <span class="badge bg-success">Read</span>
-            @else
-                <span class="badge bg-warning text-dark">Unread</span>
-            @endif
-        </td>
-
-        <td class="text-center">
-            <div class="dropdown">
-                <button class="btn btn-sm btn-light border" data-bs-toggle="dropdown">
-                    <i class="bi bi-three-dots-vertical"></i>
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+<tr>
+    <td>{{ $contacts->firstItem() + $index }}</td>
+    <td><strong>{{ $contact->name }}</strong></td>
+    <td><a href="mailto:{{ $contact->email }}">{{ $contact->email }}</a></td>
+    <td>{{ $contact->phone ?? '-' }}</td>
+    <td>{{ $contact->subject ?? 'General Inquiry' }}</td>
+    <td>
+        @if($contact->is_read)
+            <span class="badge bg-success">Read</span>
+        @else
+            <span class="badge bg-warning text-dark">Unread</span>
+        @endif
+    </td>
+    <td>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <ul class="dropdown-menu">
+                @if(!empty($showDeleted))
                     <li>
-                        <a class="dropdown-item" href="{{ route('contacts.show', $contact) }}">
-                            <i class="bi bi-eye me-2 text-info"></i>
-                            View
-                        </a>
-                    </li>
-                    <li>
-                        <form action="{{ route('contacts.destroy', $contact) }}" method="POST" class="d-inline">
+                        <form action="{{ route('admin.contacts.restore', $contact->id) }}" method="POST" class="d-inline">
                             @csrf
-                            @method('DELETE')
-                            <button type="submit" class="dropdown-item text-danger btn-delete">
-                                <i class="bi bi-trash me-2"></i>
-                                Delete
+                            @method('PATCH')
+                            <button type="submit" class="dropdown-item text-success">
+                                <i class="fas fa-rotate-left me-2"></i>Recover
                             </button>
                         </form>
                     </li>
-                </ul>
-            </div>
-        </td>
-    </tr>
+                    <li>
+                        <form action="{{ route('admin.contacts.force-delete', $contact->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Permanent Delete?" data-text="This action cannot be undone. The message will be permanently deleted.">
+                                <i class="fas fa-trash me-2"></i>Delete Permanently
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    <li><a class="dropdown-item" href="{{ route('admin.contacts.show', $contact) }}"><i class="fas fa-eye me-2"></i>View</a></li>
+                    <li>
+                        <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                        <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Delete Message?" data-text="Are you sure you want to delete this message?">
+                            <i class="fas fa-trash me-2"></i>Delete
+                        </button>
+                        </form>
+                    </li>
+                @endif
+            </ul>
+        </div>
+    </td>
+</tr>
 @empty
-    <tr>
-        <td colspan="8" class="text-center text-muted py-4">
-            No contact messages found
-        </td>
-    </tr>
+<tr>
+    <td colspan="7" class="text-center text-muted py-4">{{ !empty($showDeleted) ? 'No deleted messages found' : 'No messages found' }}</td>
+</tr>
 @endforelse
-

@@ -1,217 +1,240 @@
-<x-admin-layout title="{{ isset($hero) ? 'Edit Hero' : 'Create Hero' }}">
+@extends('components.admin-layout')
 
-    <div class="card mb-4">
-        <div class="card-header">
-            <h3 class="card-title">
-                {{ isset($hero) ? 'Edit Hero Section' : 'Create Hero Section' }}
-            </h3>
-        </div>
+@section('title', isset($hero) ? 'Edit Hero' : 'Add Hero')
 
-        <div class="card-body">
-            <form method="POST"
-                  action="{{ isset($hero) ? route('hero.update',$hero) : route('hero.store') }}"
-                  enctype="multipart/form-data">
-                @csrf
-                @isset($hero) @method('PUT') @endisset
+@section('content')
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="fw-bold mb-1" style="color: var(--primary);">
+            <i class="fas fa-image me-2"></i>{{ isset($hero) ? 'Edit Hero' : 'Add Hero' }}
+        </h3>
+    </div>
+</div>
 
-                {{-- Position --}}
+<div class="stat-card">
+    <form method="POST" action="{{ isset($hero) ? route('admin.hero.update', $hero) : route('admin.hero.store') }}" enctype="multipart/form-data">
+        @csrf
+        @isset($hero) @method('PUT') @endisset
+        <input type="hidden" name="selected_carousel" id="selectedCarousel" value="">
+        @php
+            $heroLinks = old('link_url')
+                ? collect(old('link_url'))->map(function ($url, $index) {
+                    return [
+                        'url' => $url,
+                        'title' => old('link_title.' . $index),
+                        'class' => old('link_class.' . $index),
+                    ];
+                })->values()->all()
+                : ($hero->links ?? []);
+
+            if (empty($heroLinks)) {
+                $heroLinks = [
+                    ['title' => '', 'url' => '', 'class' => 'primary'],
+                    ['title' => '', 'url' => '', 'class' => 'secondary'],
+                ];
+            }
+        @endphp
+
+        <div class="row">
+            <div class="col-md-8">
                 <div class="mb-3">
-                    <label class="form-label">Position</label>
-                    <input type="number" name="position" class="form-control"
-                        value="{{ old('position', $hero->position ?? 0) }}" min="0">
+                    <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                    <input type="text" name="title" class="form-control" value="{{ old('title', $hero->title ?? '') }}">
+                    @error('title') <p class="text-danger small">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Title --}}
                 <div class="mb-3">
-                    <label class="form-label">Title</label>
-                    <input type="text" name="title" class="form-control"
-                           value="{{ old('title',$hero->title ?? '') }}">
-                    @error('title')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    <label class="form-label fw-medium">Subtitle</label>
+                    <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $hero->subtitle ?? '') }}">
                 </div>
 
-                {{-- Subtitle --}}
                 <div class="mb-3">
-                    <label class="form-label">Subtitle</label>
-                    <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle',$hero->subtitle ?? '') }}">
-                    @error('subtitle')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    <label class="form-label fw-medium">Description</label>
+                    <textarea name="description" rows="3" class="form-control">{{ old('description', $hero->description ?? '') }}</textarea>
                 </div>
 
-                {{-- Description --}}
                 <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea name="description" rows="3" class="form-control">{{ old('description',$hero->description ?? '') }}</textarea>
-                    @error('description')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    <label class="form-label fw-medium">Gradient Class</label>
+                    <input type="text" name="gradient_class" class="form-control" placeholder="bg-gradient-to-r from-primary to-secondary" value="{{ old('gradient_class', $hero->gradient_class ?? '') }}">
                 </div>
 
-                {{-- Gradient --}}
                 <div class="mb-3">
-                    <label class="form-label">Gradient Class</label>
-                    <input type="text" name="gradient_class" class="form-control"
-                           placeholder="bg-gradient-to-br from-primary via-secondary to-primary"
-                           value="{{ old('gradient_class',$hero->gradient_class ?? '') }}">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label fw-medium mb-0">Hero Buttons</label>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="addHeroButtonRow">
+                            <i class="fas fa-plus me-1"></i>Add Button
+                        </button>
+                    </div>
+                    <div id="heroButtonRows" class="d-flex flex-column gap-3">
+                        @foreach ($heroLinks as $index => $link)
+                            <div class="border rounded p-3 hero-button-row">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-medium">Button Title</label>
+                                        <input type="text" name="link_title[]" class="form-control" placeholder="Watch Video" value="{{ $link['title'] ?? '' }}">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="form-label small fw-medium">Button URL</label>
+                                        <input type="text" name="link_url[]" class="form-control" placeholder="/video or https://example.com" value="{{ $link['url'] ?? '' }}">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small fw-medium">Button Style</label>
+                                        <select name="link_class[]" class="form-select">
+                                            <option value="primary" @selected(($link['class'] ?? 'primary') === 'primary')>Primary</option>
+                                            <option value="secondary" @selected(($link['class'] ?? '') === 'secondary')>Secondary</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-1 d-flex align-items-end">
+                                        <button type="button" class="btn btn-outline-danger w-100 remove-hero-button-row" title="Remove button">
+                                            <i class="fas fa-trash me-1"></i>Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <small class="text-muted d-block mt-2">Add hero action buttons like Watch Video, Gallery, Contact, or Products.</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Image</label>
+                    <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
+                    @isset($hero->image)
+                        <img id="imagePreview" src="{{ Storage::url($hero->image) }}" class="mt-2 rounded" width="100%">
+                    @else
+                        <img id="imagePreview" class="mt-2 rounded" width="100%" style="display: none;">
+                    @endisset
                 </div>
 
-                {{-- Image --}}
                 <div class="mb-3">
-                    <label class="form-label">Image</label>
-                    <input type="file" name="image" class="form-control" onchange="previewImage(event)">
-                    @error('image')
-                        <p class="text-danger">{{ $message }}</p>
-                    @enderror
+                    <label class="form-label fw-medium">Quick Select Carousel Image</label>
+                    <input type="hidden" id="carouselBasePath" value="{{ asset('assets/images/images/') }}">
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <img src="{{ asset('assets/images/images/carosel1.png') }}" class="img-thumbnail carousel-select-thumb" style="cursor:pointer;" onclick="selectCarousel('carosel1.png')">
+                        </div>
+                        <div class="col-4">
+                            <img src="{{ asset('assets/images/images/carosel2.png') }}" class="img-thumbnail carousel-select-thumb" style="cursor:pointer;" onclick="selectCarousel('carosel2.png')">
+                        </div>
+                        <div class="col-4">
+                            <img src="{{ asset('assets/images/images/carosel3.png') }}" class="img-thumbnail carousel-select-thumb" style="cursor:pointer;" onclick="selectCarousel('carosel3.png')">
+                        </div>
+                        <div class="col-4">
+                            <img src="{{ asset('assets/images/images/carosel4.png') }}" class="img-thumbnail carousel-select-thumb" style="cursor:pointer;" onclick="selectCarousel('carosel4.png')">
+                        </div>
+                    </div>
+                    <small class="text-muted">Click to select a carousel image</small>
+                </div>
 
-                    {{-- Existing image / preview --}}
-                    <div class="mt-2">
-                        @isset($hero->image)
-                            <img id="imagePreview" src="{{ Storage::url($hero->image) }}"
-                                 width="200" class="rounded shadow">
-                        @else
-                            <img id="imagePreview" style="display:none;" width="200" class="rounded shadow">
-                        @endisset
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Position</label>
+                    <input type="number" name="position" class="form-control" value="{{ old('position', $hero->position ?? 0) }}">
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input type="hidden" name="status" value="0">
+                        <input type="checkbox" name="status" value="1" class="form-check-input" @checked(old('status', $hero->status ?? true))>
+                        <label class="form-check-label">Active</label>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                {{-- LINKS (Dynamic Buttons) --}}
-                @php
-                    $links = old('links', $hero->links ?? [[]]);
-                @endphp
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.hero.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn text-white" style="background: var(--primary);">
+                <i class="fas fa-save me-2"></i>{{ isset($hero) ? 'Update' : 'Save' }}
+            </button>
+        </div>
+    </form>
+</div>
 
-                <div id="linksWrapper">
-                    @foreach($links as $index => $link)
-                        <div class="row g-2 mb-2 link-row">
-                            <div class="col-md-4">
-                                <input type="text" name="link_title[]" class="form-control" placeholder="Button Title" value="{{ $link['title'] ?? '' }}">
-                            </div>
-                            <div class="col-md-4">
-                                <input type="text" name="link_url[]" class="form-control" placeholder="Button URL" value="{{ $link['url'] ?? '' }}">
-                            </div>
-                            <div class="col-md-3">
-                                <input type="text" name="link_class[]" class="form-control" placeholder="Button Class" value="{{ $link['class'] ?? '' }}">
-                            </div>
-                            <div class="col-md-1"></div>
-                        </div>
-                    @endforeach
+@push('scripts')
+<script>
+function previewImage(event){
+    const img = document.getElementById('imagePreview');
+    img.src = URL.createObjectURL(event.target.files[0]);
+    img.style.display = 'block';
+}
+
+function selectCarousel(imageName){
+    const img = document.getElementById('imagePreview');
+    img.src = document.getElementById('carouselBasePath').value + imageName;
+    img.style.display = 'block';
+    document.querySelectorAll('.carousel-select-thumb').forEach(function(thumb){
+        thumb.classList.remove('border-primary','border-3');
+    });
+    event.target.classList.add('border-primary','border-3');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const rowsContainer = document.getElementById('heroButtonRows');
+    const addButton = document.getElementById('addHeroButtonRow');
+
+    if (!rowsContainer || !addButton) {
+        return;
+    }
+
+    function buildButtonRow() {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'border rounded p-3 hero-button-row';
+        wrapper.innerHTML = `
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-medium">Button Title</label>
+                    <input type="text" name="link_title[]" class="form-control" placeholder="Button Title">
                 </div>
-
-                {{-- Status --}}
-                <div class="form-check mb-3">
-                    <input type="hidden" name="status" value="0">
-                    <input type="checkbox"
-                           class="form-check-input"
-                           name="status"
-                           value="1"
-                           @checked(old('status',$hero->status ?? true))>
-                    <label class="form-check-label">Active</label>
+                <div class="col-md-5">
+                    <label class="form-label small fw-medium">Button URL</label>
+                    <input type="text" name="link_url[]" class="form-control" placeholder="/products or https://example.com">
                 </div>
-
-                {{-- Actions --}}
-                <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('hero.index') }}" class="btn btn-secondary">
-                        Back
-                    </a>
-                    <button class="btn btn-primary">
-                        {{ isset($hero) ? 'Update' : 'Save' }}
+                <div class="col-md-2">
+                    <label class="form-label small fw-medium">Button Style</label>
+                    <select name="link_class[]" class="form-select">
+                        <option value="primary">Primary</option>
+                        <option value="secondary">Secondary</option>
+                    </select>
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-outline-danger w-100 remove-hero-button-row" title="Remove button">
+                        <i class="fas fa-trash me-1"></i>Delete
                     </button>
                 </div>
-                @php
-                    $links = old('links', $hero->links ?? [[]]);
-                @endphp
+            </div>
+        `;
 
-            </form>
-        </div>
-    </div>
+        return wrapper;
+    }
 
-    {{-- JS --}}
-    @push('scripts')
-        <script>
-            function previewImage(event){
-                const img = document.getElementById('imagePreview');
-                img.src = URL.createObjectURL(event.target.files[0]);
-                img.style.display = 'block';
-            }
+    addButton.addEventListener('click', function () {
+        rowsContainer.appendChild(buildButtonRow());
+    });
 
-            let linkIndex = {{ count($links) > 0 ? count($links) : 0 }};
+    rowsContainer.addEventListener('click', function (event) {
+        const removeButton = event.target.closest('.remove-hero-button-row');
 
-            function updateLinkButtons() {
-                const rows = $('#linksWrapper .link-row');
+        if (!removeButton) {
+            return;
+        }
 
-                if(rows.length === 0){
-                    $('#linksWrapper').append(`
-                        <div class="row g-2 mb-2 link-row">
-                            <div class="col-md-4"><input type="text" name="link_title[]" class="form-control" placeholder="Button Title"></div>
-                            <div class="col-md-4"><input type="text" name="link_url[]" class="form-control" placeholder="Button URL"></div>
-                            <div class="col-md-3"><input type="text" name="link_class[]" class="form-control" placeholder="Button Class"></div>
-                            <div class="col-md-1"><button type="button" class="btn btn-sm btn-danger remove-link">-</button></div>
-                        </div>
-                    `);
-                    linkIndex++;
-                    return;
-                }
-
-                rows.each(function(index){
-                    const btnCell = $(this).find('.col-md-1');
-                    btnCell.empty();
-
-                    if(index === 0){
-                        btnCell.append('<button type="button" class="btn btn-sm btn-primary add-link">+</button>');
-                    } else {
-                        btnCell.append('<button type="button" class="btn btn-sm btn-danger remove-link">-</button>');
-                    }
-                });
-            }
-
-            $(document).on('click', '.add-link', function(){
-                 let hasError = false;
-
-                $('#linksWrapper .link-row').each(function(){
-
-                    const titleInput = $(this).find('input[name="link_title[]"]');
-                    const urlInput   = $(this).find('input[name="link_url[]"]');
-
-                    titleInput.removeClass('is-invalid');
-                    urlInput.removeClass('is-invalid');
-                    $(this).find('.invalid-feedback').remove();
-
-                    if(titleInput.val().trim() === ''){
-                        titleInput.addClass('is-invalid');
-                        titleInput.after('<div class="invalid-feedback">Button title is required</div>');
-                        hasError = true;
-                    }
-
-                    if(urlInput.val().trim() === ''){
-                        urlInput.addClass('is-invalid');
-                        urlInput.after('<div class="invalid-feedback">Button URL is required</div>');
-                        hasError = true;
-                    }
-                });
-
-                if(hasError) return;
-
-                $('#linksWrapper').append(`
-                    <div class="row g-2 mb-2 link-row">
-                        <div class="col-md-4"><input type="text" name="link_title[]" class="form-control" placeholder="Button Title"></div>
-                        <div class="col-md-4"><input type="text" name="link_url[]" class="form-control" placeholder="Button URL"></div>
-                        <div class="col-md-3"><input type="text" name="link_class[]" class="form-control" placeholder="Button Class"></div>
-                        <div class="col-md-1"><button type="button" class="btn btn-sm btn-danger remove-link">-</button></div>
-                    </div>
-                `);
-
-                linkIndex++;
-                updateLinkButtons();
+        const rows = rowsContainer.querySelectorAll('.hero-button-row');
+        if (rows.length === 1) {
+            rows[0].querySelectorAll('input').forEach(function (input) {
+                input.value = '';
             });
+            const select = rows[0].querySelector('select');
+            if (select) {
+                select.value = 'primary';
+            }
+            return;
+        }
 
-            $(document).on('click', '.remove-link', function(){
-                $(this).closest('.link-row').remove();
-                updateLinkButtons();
-            });
-
-            updateLinkButtons();
-        </script>
-    @endpush
-
-</x-admin-layout>
+        removeButton.closest('.hero-button-row')?.remove();
+    });
+});
+</script>
+@endpush
+@endsection

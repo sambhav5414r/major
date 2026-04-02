@@ -1,77 +1,65 @@
 @forelse($menus as $index => $menu)
-<tr class="align-middle">
+<tr>
     <td>{{ $index + 1 }}</td>
     <td><strong>{{ $menu->title }}</strong></td>
-
     <td>
         @if($menu->url)
-            <a href="{{ $menu->url }}" target="_blank">{{ $menu->url }}</a>
+            <a href="{{ $menu->url }}" target="_blank" class="text-decoration-none">{{ Str::limit($menu->url, 30) }}</a>
         @else
-            -
+            <span class="text-muted">-</span>
         @endif
     </td>
-
-    <td>{{ $menu->class ?? '-' }}</td>
-
-    <td>
-        <span class="badge text-bg-secondary">{{ $menu->sort_order }}</span>
-    </td>
-
+    <td>{{ $menu->sort_order ?? 0 }}</td>
     <td>
         @if($menu->is_active)
-            <span class="badge text-bg-success">Active</span>
+            <span class="badge bg-success">Active</span>
         @else
-            <span class="badge text-bg-danger">Inactive</span>
+            <span class="badge bg-secondary">Inactive</span>
         @endif
     </td>
-
-    <td class="text-center">
-       <div class="dropdown">
-        <button class="btn btn-sm btn-light border"
-            type="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <i class="bi bi-three-dots-vertical"></i>
-        </button>
-
-        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-            <li>
-                <a class="dropdown-item"
-                    href="{{ route('menu-items.menus.items.index', $menu) }}">
-                    <i class="bi bi-list-ul me-2 text-info"></i>
-                    Manage Items
-                </a>
-            </li>
-
-            <li><hr class="dropdown-divider"></li>
-
-            <li>
-                <a class="dropdown-item"
-                    href="{{ route('menus.edit', $menu) }}?status={{ request('status') }}&search={{ request('search') }}">
-                    <i class="bi bi-pencil-square me-2 text-warning"></i>
-                    Edit Menu
-                </a>
-            </li>
-
-            <li>
-                <form action="{{ route('menus.destroy', $menu) }}"
-                method="POST"
-                class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit"
-                            class="dropdown-item text-danger btn-delete">
-                        <i class="bi bi-trash me-2"></i>
-                        Delete Menu
-                    </button>
-                </form>
-            </li>
-        </ul>
-     </div>
+    <td>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <ul class="dropdown-menu">
+                @if(!empty($showDeleted))
+                    <li>
+                        <form action="{{ route('admin.menus.restore', $menu->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="dropdown-item text-success">
+                                <i class="fas fa-rotate-left me-2"></i>Recover
+                            </button>
+                        </form>
+                    </li>
+                    <li>
+                        <form action="{{ route('admin.menus.force-delete', $menu->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Permanent Delete?" data-text="This action cannot be undone. The menu will be permanently deleted.">
+                                <i class="fas fa-trash me-2"></i>Delete Permanently
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    <li><a class="dropdown-item" href="{{ route('admin.menus.edit', $menu) }}"><i class="fas fa-edit me-2"></i>Edit</a></li>
+                    <li>
+                        <form action="{{ route('admin.menus.destroy', $menu) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Delete Menu?" data-text="Are you sure you want to delete this menu?">
+                                <i class="fas fa-trash me-2"></i>Delete
+                            </button>
+                        </form>
+                    </li>
+                @endif
+            </ul>
+        </div>
     </td>
 </tr>
 @empty
 <tr>
-    <td colspan="7" class="text-center text-muted">No menus found.</td>
+    <td colspan="6" class="text-center text-muted py-4">{{ !empty($showDeleted) ? 'No deleted menus found' : 'No menus found' }}</td>
 </tr>
 @endforelse

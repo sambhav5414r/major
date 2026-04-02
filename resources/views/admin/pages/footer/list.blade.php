@@ -1,62 +1,58 @@
 @forelse($footers as $index => $footer)
-    <tr>
-        <td>{{ $index + 1 }}</td>
-        <td><strong>{{ $footer->title }}</strong></td>
-        <td>{{ $footer->slug }}</td>
-        <td style="max-width:250px">
-            {{ Str::limit($footer->description, 80) }}
-        </td>
-        <td>
-            @if ($footer->links)
-                <ul class="list-unstyled mb-0">
-                    @foreach ($footer->links as $link)
-                        <li class="mb-1">
-                            {{ $link['title'] ?? 'Link' }}
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                —
-            @endif
-        </td>
-        <td>
-            @if ($footer->status)
-                <span class="badge bg-success">Active</span>
-            @else
-                <span class="badge bg-danger">Inactive</span>
-            @endif
-        </td>
-        <td class="text-center">
-            <div class="dropdown">
-                <button class="btn btn-sm btn-light border" type="button" data-bs-toggle="dropdown">
-                    <i class="bi bi-three-dots-vertical"></i>
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+<tr>
+    <td>{{ $index + 1 }}</td>
+    <td><strong>{{ $footer->title }}</strong></td>
+    <td>{{ $footer->slug ?? '-' }}</td>
+    <td>
+        @if($footer->status)
+            <span class="badge bg-success">Active</span>
+        @else
+            <span class="badge bg-secondary">Inactive</span>
+        @endif
+    </td>
+    <td>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <ul class="dropdown-menu">
+                @if(!empty($showDeleted))
                     <li>
-                        <a class="dropdown-item" href="{{ route('footers.edit', $footer) }}">
-                            <i class="bi bi-pencil-square me-2 text-warning"></i>
-                            Edit
-                        </a>
-                    </li>
-                    <li>
-                        <form action="{{ route('footers.destroy', $footer) }}" method="POST">
+                        <form action="{{ route('admin.footers.restore', $footer->id) }}" method="POST" class="d-inline">
                             @csrf
-                            @method('DELETE')
-                            <button type="submit" class="dropdown-item text-danger btn-delete">
-                                <i class="bi bi-trash me-2"></i>
-                                Delete
+                            @method('PATCH')
+                            <button type="submit" class="dropdown-item text-success">
+                                <i class="fas fa-rotate-left me-2"></i>Recover
                             </button>
                         </form>
                     </li>
-                </ul>
-            </div>
-        </td>
-    </tr>
+                    <li>
+                        <form action="{{ route('admin.footers.force-delete', $footer->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Permanent Delete?" data-text="This action cannot be undone. The footer will be permanently deleted.">
+                                <i class="fas fa-trash me-2"></i>Delete Permanently
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    <li><a class="dropdown-item" href="{{ route('admin.footers.edit', $footer) }}"><i class="fas fa-edit me-2"></i>Edit</a></li>
+                    <li>
+                        <form action="{{ route('admin.footers.destroy', $footer) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Delete Footer?" data-text="Are you sure you want to delete this footer?">
+                                <i class="fas fa-trash me-2"></i>Delete
+                            </button>
+                        </form>
+                    </li>
+                @endif
+            </ul>
+        </div>
+    </td>
+</tr>
 @empty
-    <tr>
-        <td colspan="7" class="text-center text-muted">
-            No footer sections found
-        </td>
-    </tr>
+<tr>
+    <td colspan="5" class="text-center text-muted py-4">{{ !empty($showDeleted) ? 'No deleted footers found' : 'No footers found' }}</td>
+</tr>
 @endforelse

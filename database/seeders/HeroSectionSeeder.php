@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\HeroSection;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class HeroSectionSeeder extends Seeder
 {
@@ -25,12 +24,12 @@ class HeroSectionSeeder extends Seeder
                     [
                         'url' => 'products',
                         'title' => 'Explore Products',
-                        'class' => 'bg-[#F67325] hover:bg-[#D65F14] text-white sm:text-lg text-base sm:px-10 px-6 sm:py-4 py-2.5 font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-[#F67325] hover:bg-[#D65F14] text-white sm:text-lg text-base sm:px-10 px-6 sm:py-4 py-2.5 font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10',
                     ],
                     [
-                        'url' => 'contact',
+                        'url' => 'video',
                         'title' => 'Watch Video',
-                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg sm:text-lg text-base font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg sm:text-lg text-base font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10',
                     ],
                 ],
                 'status' => true,
@@ -47,12 +46,12 @@ class HeroSectionSeeder extends Seeder
                     [
                         'url' => 'contact',
                         'title' => 'Get in Touch',
-                        'class' => 'bg-white text-secondary sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-white text-secondary sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 flex items-center justify-center max-sm:h-10',
                     ],
                     [
                         'url' => 'about',
                         'title' => 'Learn More',
-                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10',
                     ],
                 ],
                 'status' => true,
@@ -69,12 +68,12 @@ class HeroSectionSeeder extends Seeder
                     [
                         'url' => 'products',
                         'title' => 'View Products',
-                        'class' => 'bg-[#F67325] hover:bg-[#D65F14] text-white sm:text-lg text-base sm:px-10 px-6 sm:py-4 py-2.5 font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-[#F67325] hover:bg-[#D65F14] text-white sm:text-lg text-base sm:px-10 px-6 sm:py-4 py-2.5 font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10',
                     ],
                     [
                         'url' => 'gallery',
                         'title' => 'View Gallery',
-                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10'
+                        'class' => 'bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 sm:px-10 px-6 sm:py-4 py-2.5 rounded-lg text-lg font-semibold hover:bg-white/20 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center max-sm:h-10',
                     ],
                 ],
                 'status' => true,

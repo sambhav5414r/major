@@ -6,7 +6,7 @@
         <!-- Background Image -->
         <div class="absolute inset-0 opacity-10">
             <div class="absolute inset-0"
-                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('resources/assets/images/about-hero.png') }}');
+                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('assets/images/about-hero.png') }}');
                     background-size: cover;
                     background-position: center;">
             </div>
@@ -77,18 +77,11 @@
         <div class="container mx-auto px-4">
             <!-- Products Section -->
             <div class="gallery-section mb-16" data-category="products">
-                <div class="text-center mb-12 animate-on-scroll">
-                    <span class="inline-block text-secondary font-semibold text-sm uppercase tracking-wider mb-4">Our
-                        Products</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-4">Product Showcase</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto">High-quality food machinery designed for efficiency and
-                        reliability</p>
-                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (1).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (1).jpg') }}"
                                 alt="Roti Making Machine 900 Roti/HR"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -104,7 +97,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (2).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (2).jpg') }}"
                                 alt="Roti Making Machine 300 Roti/HR"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -120,7 +113,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (3).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (3).jpg') }}"
                                 alt="Khakhra Making Machine"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -136,7 +129,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (4).png') }}"
+                            <img src="{{ asset('assets/images/Product (4).png') }}"
                                 alt="Khakhra & Bhakhri Making Machine"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -152,7 +145,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (5).png') }}"
+                            <img src="{{ asset('assets/images/Product (5).png') }}"
                                 alt="Dough Divider Machine"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -168,7 +161,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (6).png') }}"
+                            <img src="{{ asset('assets/images/Product (6).png') }}"
                                 alt="Flour Kneading Machine"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -184,7 +177,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (7).png') }}"
+                            <img src="{{ asset('assets/images/Product (7).png') }}"
                                 alt="Food Processing Equipment"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -200,7 +193,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="products">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (8).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (8).jpg') }}"
                                 alt="Food Machinery"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -218,21 +211,12 @@
 
             <!-- Exhibitions Section -->
             <div class="gallery-section mb-16" data-category="exhibitions">
-                <div class="text-center mb-12 animate-on-scroll">
-                    <span
-                        class="inline-block text-secondary font-semibold text-sm uppercase tracking-wider mb-4">Events
-                        & Exhibitions</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-4">Our Participation</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto">Showcasing innovation at leading food industry
-                        exhibitions</p>
-                </div>
-
                 <!-- Exhibition Event 1 -->
                 <div class="mb-12 bg-white rounded-xl shadow-lg overflow-hidden animate-on-scroll"
                     data-category="exhibitions">
                     <div class="md:flex">
                         <div class="md:w-1/3">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (1).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (1).jpg') }}"
                                 alt="Aahar Expo 2024" class="w-full h-full object-cover min-h-[300px]">
                         </div>
                         <div class="md:w-2/3 p-8">
@@ -255,22 +239,22 @@
                                 professionals.</p>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (1).jpg') }}"
+                                    <img src="{{ asset('assets/images/Product (1).jpg') }}"
                                         alt="Exhibition Image 1"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (2).jpg') }}"
+                                    <img src="{{ asset('assets/images/Product (2).jpg') }}"
                                         alt="Exhibition Image 2"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (3).jpg') }}"
+                                    <img src="{{ asset('assets/images/Product (3).jpg') }}"
                                         alt="Exhibition Image 3"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (4).png') }}"
+                                    <img src="{{ asset('assets/images/Product (4).png') }}"
                                         alt="Exhibition Image 4"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
@@ -284,7 +268,7 @@
                     data-category="exhibitions">
                     <div class="md:flex">
                         <div class="md:w-1/3">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (2).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (2).jpg') }}"
                                 alt="Khadhya Khurakh Exhibition 2023"
                                 class="w-full h-full object-cover min-h-[300px]">
                         </div>
@@ -307,22 +291,22 @@
                                 industry leaders.</p>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (5).png') }}"
+                                    <img src="{{ asset('assets/images/Product (5).png') }}"
                                         alt="Exhibition Image 1"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (6).png') }}"
+                                    <img src="{{ asset('assets/images/Product (6).png') }}"
                                         alt="Exhibition Image 2"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (7).png') }}"
+                                    <img src="{{ asset('assets/images/Product (7).png') }}"
                                         alt="Exhibition Image 3"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
                                 <div class="gallery-item cursor-pointer overflow-hidden rounded-lg">
-                                    <img src="{{ Vite::asset('resources/assets/images/Product (8).jpg') }}"
+                                    <img src="{{ asset('assets/images/Product (8).jpg') }}"
                                         alt="Exhibition Image 4"
                                         class="w-full h-32 object-cover hover:scale-110 transition-transform duration-300">
                                 </div>
@@ -334,18 +318,11 @@
 
             <!-- Manufacturing Section -->
             <div class="gallery-section" data-category="manufacturing">
-                <div class="text-center mb-12 animate-on-scroll">
-                    <span
-                        class="inline-block text-secondary font-semibold text-sm uppercase tracking-wider mb-4">Manufacturing</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-primary mb-4">Our Facility</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto">State-of-the-art manufacturing facility ensuring quality
-                        and precision</p>
-                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (1).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (1).jpg') }}"
                                 alt="Manufacturing Facility"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -360,7 +337,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (2).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (2).jpg') }}"
                                 alt="Quality Control"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -375,7 +352,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (3).jpg') }}"
+                            <img src="{{ asset('assets/images/Product (3).jpg') }}"
                                 alt="Assembly Area"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -390,7 +367,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (4).png') }}"
+                            <img src="{{ asset('assets/images/Product (4).png') }}"
                                 alt="Testing Facility"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -405,7 +382,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (5).png') }}"
+                            <img src="{{ asset('assets/images/Product (5).png') }}"
                                 alt="R&D Department"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -420,7 +397,7 @@
                     <div class="gallery-item group animate-on-scroll overflow-hidden rounded-xl shadow-lg cursor-pointer bg-white hover:shadow-2xl transition-all duration-300"
                         data-category="manufacturing">
                         <div class="relative overflow-hidden">
-                            <img src="{{ Vite::asset('resources/assets/images/Product (6).png') }}" alt="Warehouse"
+                            <img src="{{ asset('assets/images/Product (6).png') }}" alt="Warehouse"
                                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">

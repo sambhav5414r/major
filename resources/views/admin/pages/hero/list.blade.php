@@ -1,69 +1,65 @@
 @forelse($heroes as $index => $hero)
-    <tr>
-        <td>{{ $index + 1 }}</td>
-        <td>
-            @if ($hero->image)
-                <img src="{{ Storage::url($hero->image) }}" width="200" class="rounded shadow-sm">
-            @else
-                —
-            @endif
-        </td>
-        <td><strong>{{ $hero->title }}</strong></td>
-        <td>{{ $hero->subtitle ?? '-' }}</td>
-        <td style="max-width:250px">{{ Str::limit($hero->description, 80) }}</td>
-        <td><span>{{ $hero->gradient_class }}</span></td>
-        <td>
-            @if ($hero->links)
-                <ul class="list-unstyled mb-0">
-                    @foreach ($hero->links as $link)
-                        <li class="mb-1">
-                            <span>{{ $link['title'] ?? 'Button' }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                —
-            @endif
-        </td>
-        <td>
-            @if ($hero->status)
-                <span class="badge bg-success">Active</span>
-            @else
-                <span class="badge bg-danger">Inactive</span>
-            @endif
-        </td>
-        <td>{{ $hero->position ?? '-' }}</td>
-        <td class="text-center">
-            <div class="dropdown">
-                <button class="btn btn-sm btn-light border" type="button" data-bs-toggle="dropdown"
-                    aria-expanded="false">
-                    <i class="bi bi-three-dots-vertical"></i>
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+<tr>
+    <td>{{ $index + 1 }}</td>
+    <td>
+        @if($hero->image)
+            <img src="{{ Storage::url($hero->image) }}" width="60" class="rounded">
+        @else
+            <span class="text-muted">No image</span>
+        @endif
+    </td>
+    <td><strong>{{ $hero->title }}</strong></td>
+    <td>{{ $hero->subtitle ?? '-' }}</td>
+    <td>
+        @if($hero->status)
+            <span class="badge bg-success">Active</span>
+        @else
+            <span class="badge bg-secondary">Inactive</span>
+        @endif
+    </td>
+    <td>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <ul class="dropdown-menu">
+                @if(!empty($showDeleted))
                     <li>
-                        <a class="dropdown-item" href="{{ route('hero.edit', $hero) }}">
-                            <i class="bi bi-pencil-square me-2 text-warning"></i>
-                            Edit
-                        </a>
-                    </li>
-
-                    <li>
-                        <form action="{{ route('hero.destroy', $hero) }}" method="POST">
+                        <form action="{{ route('admin.hero.restore', $hero->id) }}" method="POST" class="d-inline">
                             @csrf
-                            @method('DELETE')
-                            <button type="submit" class="dropdown-item text-danger btn-delete">
-                                <i class="bi bi-trash me-2"></i>
-                                Delete
+                            @method('PATCH')
+                            <button type="submit" class="dropdown-item text-success">
+                                <i class="fas fa-rotate-left me-2"></i>Recover
                             </button>
                         </form>
                     </li>
-                </ul>
-            </div>
-        </td>
-    </tr>
+                    <li>
+                        <form action="{{ route('admin.hero.force-delete', $hero->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Permanent Delete?" data-text="This action cannot be undone. The hero section will be permanently deleted.">
+                                <i class="fas fa-trash me-2"></i>Delete Permanently
+                            </button>
+                        </form>
+                    </li>
+                @else
+                    <li><a class="dropdown-item" href="{{ route('admin.hero.edit', $hero) }}"><i class="fas fa-edit me-2"></i>Edit</a></li>
+                    <li>
+                        <form action="{{ route('admin.hero.destroy', $hero) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="dropdown-item text-danger delete-btn" data-title="Delete Banner?" data-text="Are you sure you want to delete this banner?">
+                                <i class="fas fa-trash me-2"></i>Delete
+                            </button>
+                        </form>
+                    </li>
+                @endif
+            </ul>
+        </div>
+    </td>
+</tr>
 @empty
-    <tr>
-        <td colspan="10" class="text-center text-muted">No hero sections found</td>
-    </tr>
+<tr>
+    <td colspan="6" class="text-center text-muted py-4">{{ !empty($showDeleted) ? 'No deleted hero sections found' : 'No hero sections found' }}</td>
+</tr>
 @endforelse

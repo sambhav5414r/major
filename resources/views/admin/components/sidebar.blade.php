@@ -1,19 +1,19 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="light">
 
     <!-- Sidebar Brand -->
-    <div class="sidebar-brand">
-        <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 group">
-            <div class="w-14 h-14 flex items-center justify-center border-2 border-[#173152]
-                        rounded-full group-hover:border-[#F67325] transition-colors duration-300">
-                <span class="text-[#173152] font-bold text-xl">વર્ટેક્ષ</span>
+    <div class="sidebar-brand flex items-center px-6 bg-white border-b border-gray-100 shadow-sm" style="height: 3.5rem;">
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 transition-transform duration-300 hover:scale-[1.02] no-underline">
+            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-br from-[#173152] to-[#192F51] p-[2px] shadow-sm">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                    <span class="text-[#173152] font-black text-[9px]">વર્ટેક્ષ</span>
+                </div>
             </div>
-            <div>
-                <h1 class="text-3xl font-extrabold tracking-tight">
+            <div class="flex flex-col">
+                <h1 class="text-lg font-black tracking-tighter leading-none m-0 p-0 flex items-baseline">
                     <span class="text-[#173152]">VER</span>
                     <span class="text-[#F67325]">T</span>
                     <span class="text-[#173152]">EX</span>
                 </h1>
-                <p class="text-xs text-gray-600 font-medium">Enterprise</p>
+                <p class="text-[8px] uppercase tracking-[0.25em] text-[#F67325] font-black m-0 p-0 mt-0.5">Enterprise</p>
             </div>
         </a>
     </div>
@@ -37,9 +37,9 @@
                 </li>
 
                 <!-- Menus -->
-                <li class="nav-item {{ request()->routeIs('menus.*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ request()->routeIs('admin.menus.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('menus.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-list"></i>
                         <p>
                             Menus
@@ -48,14 +48,14 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('menus.index') }}"
-                               class="nav-link {{ request()->routeIs('menus.index') ? 'active' : '' }}">
+                            <a href="{{ route('admin.menus.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.menus.index') ? 'active' : '' }}">
                                 <p>List All Menu</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('menus.create') }}"
-                               class="nav-link {{ request()->routeIs('menus.create') ? 'active' : '' }}">
+                            <a href="{{ route('admin.menus.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.menus.create') ? 'active' : '' }}">
                                 <p>Add New Menu</p>
                             </a>
                         </li>
@@ -63,9 +63,9 @@
                 </li>
 
                 <!-- Hero Section -->
-                <li class="nav-item {{ request()->routeIs('hero.*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ request()->routeIs('admin.hero.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('hero.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.hero.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-image"></i>
                         <p>
                             Hero Section
@@ -74,14 +74,14 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('hero.index') }}"
-                               class="nav-link {{ request()->routeIs('hero.index') ? 'active' : '' }}">
+                            <a href="{{ route('admin.hero.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.hero.index') ? 'active' : '' }}">
                                 <p>List All</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('hero.create') }}"
-                               class="nav-link {{ request()->routeIs('hero.create') ? 'active' : '' }}">
+                            <a href="{{ route('admin.hero.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.hero.create') ? 'active' : '' }}">
                                 <p>Add New Hero Banner</p>
                             </a>
                         </li>
@@ -89,9 +89,9 @@
                 </li>
 
                 <!-- Headers -->
-                <li class="nav-item {{ request()->routeIs('headers.*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ request()->routeIs('admin.headers.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('headers.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.headers.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-layout-text-window"></i>
                         <p>
                             Headers
@@ -100,14 +100,14 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('headers.index') }}"
-                               class="nav-link {{ request()->routeIs('headers.index') ? 'active' : '' }}">
+                            <a href="{{ route('admin.headers.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.headers.index') ? 'active' : '' }}">
                                 <p>List All</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('headers.create') }}"
-                               class="nav-link {{ request()->routeIs('headers.create') ? 'active' : '' }}">
+                            <a href="{{ route('admin.headers.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.headers.create') ? 'active' : '' }}">
                                 <p>Add New Header</p>
                             </a>
                         </li>
@@ -115,9 +115,9 @@
                 </li>
 
                 <!-- Footers -->
-                <li class="nav-item {{ request()->routeIs('footers.*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ request()->routeIs('admin.footers.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('footers.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.footers.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-layout-text-window-reverse"></i>
                         <p>
                             Footers
@@ -126,33 +126,50 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('footers.index') }}"
-                               class="nav-link {{ request()->routeIs('footers.index') ? 'active' : '' }}">
+                            <a href="{{ route('admin.footers.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.footers.index') ? 'active' : '' }}">
                                 <p>List All</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('footers.create') }}"
-                               class="nav-link {{ request()->routeIs('footers.create') ? 'active' : '' }}">
+                            <a href="{{ route('admin.footers.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.footers.create') ? 'active' : '' }}">
                                 <p>Add New Footer</p>
                             </a>
                         </li>
                     </ul>
                 </li>
 
-                <!-- Contacts -->
-                <li class="nav-item {{ request()->routeIs('contacts.*') ? 'menu-open' : '' }}">
-                    <a href="{{ route('contacts.index') }}"
-                       class="nav-link {{ request()->routeIs('contacts.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-envelope"></i>
-                        <p>Contact Messages</p>
+                <!-- Categories -->
+                <li class="nav-item {{ request()->routeIs('admin.categories.*') ? 'menu-open' : '' }}">
+                    <a href="#"
+                       class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-folder"></i>
+                        <p>
+                            Categories
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
                     </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('admin.categories.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.categories.index') ? 'active' : '' }}">
+                                <p>List All</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.categories.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.categories.create') ? 'active' : '' }}">
+                                <p>Add New Category</p>
+                            </a>
+                        </li>
+                    </ul>
                 </li>
 
                 <!-- Products -->
-                <li class="nav-item {{ request()->routeIs('products.*') ? 'menu-open' : '' }}">
+                <li class="nav-item {{ request()->routeIs('admin.products.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-box-seam"></i>
                         <p>
                             Products
@@ -161,40 +178,74 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('products.index') }}"
-                               class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}">
+                            <a href="{{ route('admin.products.index') }}"
+                               class="nav-link {{ request()->routeIs('admin.products.index') ? 'active' : '' }}">
                                 <p>List All Products</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ route('products.create') }}"
-                               class="nav-link {{ request()->routeIs('products.create') ? 'active' : '' }}">
+                            <a href="{{ route('admin.products.create') }}"
+                               class="nav-link {{ request()->routeIs('admin.products.create') ? 'active' : '' }}">
                                 <p>Add New Product</p>
                             </a>
                         </li>
                     </ul>
                 </li>
 
-                <!-- Payments -->
-                <li class="nav-item {{ request()->routeIs('payments.*') ? 'menu-open' : '' }}">
+                <!-- Orders / Payments -->
+                <li class="nav-item {{ request()->routeIs('admin.payments.*') || request()->routeIs('admin.orders.*') ? 'menu-open' : '' }}">
                     <a href="#"
-                       class="nav-link {{ request()->routeIs('payments.*') ? 'active' : '' }}">
+                       class="nav-link {{ request()->routeIs('admin.payments.*') || request()->routeIs('admin.orders.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-credit-card"></i>
                         <p>
-                            Payments
+                            Orders
                             <i class="nav-arrow bi bi-chevron-right"></i>
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="{{ route('payments.index') }}"
-                               class="nav-link {{ request()->routeIs('payments.index') ? 'active' : '' }}">
-                                <p>All Payments</p>
+                            <a href="{{ route('admin.orders.all') }}"
+                               class="nav-link {{ request()->routeIs('admin.orders.all') ? 'active' : '' }}">
+                                <p>All Orders</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.orders.pending') }}"
+                               class="nav-link {{ request()->routeIs('admin.orders.pending') ? 'active' : '' }}">
+                                <p>Pending Orders</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.orders.completed') }}"
+                               class="nav-link {{ request()->routeIs('admin.orders.completed') ? 'active' : '' }}">
+                                <p>Completed Orders</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.orders.failed') }}"
+                               class="nav-link {{ request()->routeIs('admin.orders.failed') ? 'active' : '' }}">
+                                <p>Failed Orders</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.orders.refunded') }}"
+                               class="nav-link {{ request()->routeIs('admin.orders.refunded') ? 'active' : '' }}">
+                                <p>Refunded Orders</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-            </ul>
+
+                <!-- Contacts -->
+                <li class="nav-item">
+                    <a href="{{ route('admin.contacts.index') }}"
+                       class="nav-link {{ request()->routeIs('admin.contacts.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-envelope"></i>
+                        <p>Contact Messages</p>
+                    </a>
+                </li>
+
+
 
             </ul>
         </nav>

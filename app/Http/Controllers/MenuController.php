@@ -11,11 +11,16 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
+        $showDeleted = $request->input('view') === 'deleted';
         $query = Menu::query()->orderBy('sort_order', 'asc');
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->search);
@@ -32,62 +37,53 @@ class MenuController extends Controller
         $menus = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.menus.partials.table', compact('menus'))->render();
+            $html = FacadesView::make('admin.pages.menus.partials.table', compact('menus', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.menus.index', compact('menus'));
+        return view('admin.pages.menus.index', compact('menus', 'showDeleted'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
         return view('admin.pages.menus.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(MenuRequest $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
         $data = $request->validated();
+        $menus = $data['menus'] ?? [];
 
-        Menu::create($data);
+        foreach ($menus as $menuData) {
+            Menu::create($menuData);
+        }
 
-        return redirect()->route('menus.index')->with('success', 'Menu created successfully');
+        return redirect()->route('admin.menus.index')->with('success', count($menus) > 1 ? 'Menus created successfully' : 'Menu created successfully');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Menu $menu)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
         return view('admin.pages.menus.create', compact('menu'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(MenuRequest $request, Menu $menu)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -95,16 +91,36 @@ class MenuController extends Controller
 
         $menu->update($data);
 
-        return redirect()->route('menus.index')->with('success', 'Menu updated successfully');
+        return redirect()->route('admin.menus.index')->with('success', 'Menu updated successfully');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Menu $menu)
     {
         $menu->delete();
 
         return back()->with('success', 'Menu deleted successfully');
+    }
+
+    public function restore($menuId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        Menu::onlyTrashed()->findOrFail($menuId)->restore();
+
+        return back()->with('success', 'Menu recovered successfully');
+    }
+
+    public function forceDelete($menuId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        $menu = Menu::onlyTrashed()->findOrFail($menuId);
+        $menu->forceDelete();
+
+        return back()->with('success', 'Menu permanently deleted');
     }
 }

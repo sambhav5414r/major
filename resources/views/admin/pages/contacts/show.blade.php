@@ -9,7 +9,7 @@
                         <span class="badge bg-success ms-2">Read</span>
                     </h3>
                     <div class="card-tools">
-                        <a href="{{ route('contacts.index') }}" class="btn btn-sm btn-secondary">
+                        <a href="{{ route('admin.contacts.index') }}" class="btn btn-sm btn-secondary">
                             <i class="bi bi-arrow-left me-1"></i>
                             Back to List
                         </a>

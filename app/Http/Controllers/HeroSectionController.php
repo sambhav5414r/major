@@ -12,10 +12,15 @@ class HeroSectionController extends Controller
 {
     public function index(Request $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
+        $showDeleted = $request->input('view') === 'deleted';
         $query = HeroSection::query()->orderBy('position', 'asc');
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->search);
@@ -32,14 +37,14 @@ class HeroSectionController extends Controller
         $heroes = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.hero.list', compact('heroes'))->render();
+            $html = FacadesView::make('admin.pages.hero.list', compact('heroes', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.hero.index', compact('heroes'));
+        return view('admin.pages.hero.index', compact('heroes', 'showDeleted'));
     }
 
     /**
@@ -47,7 +52,7 @@ class HeroSectionController extends Controller
      */
     public function create()
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -59,7 +64,7 @@ class HeroSectionController extends Controller
      */
     public function store(HeroRequest $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -78,7 +83,7 @@ class HeroSectionController extends Controller
 
         HeroSection::create($data);
 
-        return redirect()->route('hero.index')
+        return redirect()->route('admin.hero.index')
             ->with('success', 'Hero section created successfully');
     }
 
@@ -87,7 +92,7 @@ class HeroSectionController extends Controller
      */
     public function edit(HeroSection $hero)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -99,7 +104,7 @@ class HeroSectionController extends Controller
      */
     public function update(HeroRequest $request, HeroSection $hero)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -111,7 +116,7 @@ class HeroSectionController extends Controller
                 Storage::disk('public')->delete($hero->image);
             }
 
-            $file         = $request->file('image');
+            $file = $request->file('image');
             $originalName = $file->getClientOriginalName();
 
             $data['image'] = Storage::disk('public')->putFileAs('hero-section', $file, $originalName);
@@ -121,7 +126,7 @@ class HeroSectionController extends Controller
 
         $hero->update($data);
 
-        return redirect()->route('hero.index')
+        return redirect()->route('admin.hero.index')
             ->with('success', 'Hero section updated successfully');
     }
 
@@ -130,17 +135,41 @@ class HeroSectionController extends Controller
      */
     public function destroy(HeroSection $hero)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
-        }
-
-        if ($hero->image && Storage::disk('public')->exists($hero->image)) {
-            Storage::disk('public')->delete($hero->image);
         }
 
         $hero->delete();
 
         return back()->with('success', 'Hero section deleted successfully');
+    }
+
+    public function restore($heroId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        HeroSection::onlyTrashed()->findOrFail($heroId)->restore();
+
+        return back()->with('success', 'Hero section recovered successfully');
+    }
+
+    public function forceDelete($heroId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        $hero = HeroSection::onlyTrashed()->findOrFail($heroId);
+
+        if ($hero->image && Storage::disk('public')->exists($hero->image)) {
+            Storage::disk('public')->delete($hero->image);
+        }
+
+        $hero->forceDelete();
+
+        return back()->with('success', 'Hero section permanently deleted');
     }
 
     private function prepareLinks(Request $request): array
@@ -151,7 +180,7 @@ class HeroSectionController extends Controller
             foreach ($request->link_url as $index => $url) {
                 if ($url || $request->link_title[$index] ?? null) {
                     $links[] = [
-                        'url'   => $url,
+                        'url' => $url,
                         'title' => $request->link_title[$index] ?? '',
                         'class' => $request->link_class[$index] ?? '',
                     ];

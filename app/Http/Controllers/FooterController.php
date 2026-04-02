@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\FooterRequest;
@@ -10,10 +11,15 @@ class FooterController extends Controller
 {
     public function index(Request $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
+        $showDeleted = $request->input('view') === 'deleted';
         $query = Footer::query()->latest();
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->search);
@@ -30,14 +36,14 @@ class FooterController extends Controller
         $footers = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.footer.list', compact('footers'))->render();
+            $html = FacadesView::make('admin.pages.footer.list', compact('footers', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.footer.index', compact('footers'));
+        return view('admin.pages.footer.index', compact('footers', 'showDeleted'));
     }
 
     /**
@@ -45,7 +51,7 @@ class FooterController extends Controller
      */
     public function create()
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -57,7 +63,7 @@ class FooterController extends Controller
      */
     public function store(FooterRequest $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -67,7 +73,7 @@ class FooterController extends Controller
 
         Footer::create($data);
 
-        return redirect()->route('footers.index')->with('success', 'Footer created successfully');
+        return redirect()->route('admin.footers.index')->with('success', 'Footer created successfully');
     }
 
     /**
@@ -75,7 +81,7 @@ class FooterController extends Controller
      */
     public function edit(Footer $footer)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -87,7 +93,7 @@ class FooterController extends Controller
      */
     public function update(FooterRequest $request, Footer $footer)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -97,7 +103,7 @@ class FooterController extends Controller
 
         $footer->update($data);
 
-        return redirect()->route('footers.index')->with('success', 'Footer updated successfully');
+        return redirect()->route('admin.footers.index')->with('success', 'Footer updated successfully');
     }
 
     /**
@@ -105,13 +111,35 @@ class FooterController extends Controller
      */
     public function destroy(Footer $footer)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
         $footer->delete();
 
         return back()->with('success', 'Footer deleted successfully');
+    }
+
+    public function restore($footerId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        Footer::onlyTrashed()->findOrFail($footerId)->restore();
+
+        return back()->with('success', 'Footer recovered successfully');
+    }
+
+    public function forceDelete($footerId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        Footer::onlyTrashed()->findOrFail($footerId)->forceDelete();
+
+        return back()->with('success', 'Footer permanently deleted');
     }
 
     /**
@@ -125,7 +153,7 @@ class FooterController extends Controller
             foreach ($request->link_url as $index => $url) {
                 if ($url || ($request->link_title[$index] ?? null)) {
                     $links[] = [
-                        'url'   => $url,
+                        'url' => $url,
                         'title' => $request->link_title[$index] ?? '',
                         'class' => $request->link_class[$index] ?? '',
                     ];

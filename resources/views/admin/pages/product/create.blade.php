@@ -1,152 +1,110 @@
-<x-admin-layout title="{{ isset($product) ? 'Edit Product' : 'Create Product' }}">
+@extends('components.admin-layout')
 
-    <div class="card mb-4">
-        <div class="card-header">
-            <h3 class="card-title">
-                {{ isset($product) ? 'Edit Product' : 'Create Product' }}
-            </h3>
-        </div>
+@section('title', isset($product) ? 'Edit Product' : 'Add Product')
 
-        <div class="card-body">
-            <form method="POST"
-                action="{{ isset($product) ? route('products.update', $product) : route('products.store') }}"
-                  enctype="multipart/form-data">
-                @csrf
-                @isset($product) @method('PUT') @endisset
-
-                {{-- Position --}}
-                <div class="mb-3">
-                    <label class="form-label">Position</label>
-                    <input type="number" name="position" class="form-control" value="{{ old('position', isset($product) ? $product->position : 0) }}" min="0">
-                    @error('position') <p class="text-danger">{{ $message }}</p> @enderror
-                </div>
-
-                {{-- Title --}}
-                <div class="mb-3">
-                    <label class="form-label">Title <span class="text-danger">*</span></label>
-                    <input type="text" name="title" class="form-control" value="{{ old('title', isset($product) ? $product->title : '') }}">
-                    @error('title') <p class="text-danger">{{ $message }}</p> @enderror
-                </div>
-
-                {{-- Description --}}
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea name="description" rows="3" class="form-control">{{ old('description', isset($product) ? $product->description : '') }}</textarea>
-                    @error('description') <p class="text-danger">{{ $message }}</p> @enderror
-                </div>
-
-                {{-- Price --}}
-                <div class="mb-3">
-                    <label class="form-label">Price (₹)</label>
-                    <input type="number" step="0.01" name="price" class="form-control" value="{{ old('price', isset($product) ? $product->price : '') }}" min="0">
-                    @error('price') <p class="text-danger">{{ $message }}</p> @enderror
-                </div>
-
-                {{-- Image --}}
-                <div class="mb-3">
-                    <label class="form-label">Image</label>
-                    <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
-                    @error('image') <p class="text-danger">{{ $message }}</p> @enderror
-
-                    {{-- Existing image / Preview --}}
-                    <div class="mt-2">
-                        @isset($product->image)
-                            <img id="imagePreview" src="{{ Storage::url($product->image) }}"
-                                 width="200" class="rounded shadow">
-                        @else
-                            <img id="imagePreview" style="display:none;" width="200" class="rounded shadow">
-                        @endisset
-                    </div>
-                </div>
-
-                {{-- Content (JSON array) --}}
-                <div class="mb-3">
-                    <label class="form-label">Content (one per line)</label>
-                    <textarea name="content" rows="4" class="form-control" placeholder="Enter content paragraphs, one per line">{{ old('content', isset($product->content) ? implode("\n", $product->content) : '') }}</textarea>
-                </div>
-
-                {{-- Features --}}
-                <div class="mb-3">
-                    <label class="form-label">Features (one per line)</label>
-                    <textarea name="features" rows="3" class="form-control" placeholder="Enter features, one per line">{{ old('features', isset($product->features) ? implode("\n", $product->features) : '') }}</textarea>
-                </div>
-
-                {{-- Specs --}}
-                <div class="mb-3">
-                    <label class="form-label">Specifications (key:value per line)</label>
-                    <textarea name="specs" rows="4" class="form-control" placeholder="model:SP-01\ncapacity:900 Roti/Hr">{{ old('specs', isset($product->specs) ? collect($product->specs)->map(fn($value, $key) => $key.':'.$value)->implode("\n") : '') }}</textarea>
-                </div>
-
-                {{-- Status --}}
-                <div class="mb-3">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="status" id="status_active" value="active" {{ (old('status', isset($product) ? $product->status : 'active') == 'active') ? 'checked' : '' }}>
-                        <label class="form-check-label" for="status_active">Active</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="status" id="status_inactive" value="inactive" {{ (old('status', isset($product) ? $product->status : 'active') == 'inactive') ? 'checked' : '' }}>
-                        <label class="form-check-label" for="status_inactive">Inactive</label>
-                    </div>
-                    @error('status') <p class="text-danger">{{ $message }}</p> @enderror
-                </div>
-
-                {{-- Submit --}}
-                <div class="d-flex gap-2">
-                <a href="{{ route('products.index') }}" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left me-1"></i> Back
-                    </a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>
-                        {{ isset($product) ? 'Update Product' : 'Create Product' }}
-                    </button>
-                </div>
-            </form>
-        </div>
+@section('content')
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="fw-bold mb-1" style="color: var(--primary);">
+            <i class="fas fa-box me-2"></i>{{ isset($product) ? 'Edit Product' : 'Add Product' }}
+        </h3>
+        <p class="text-muted mb-0 small">Fill in the product details</p>
     </div>
+</div>
 
-    @push('scripts')
-    <script>
-        function previewImage(event){
-            const img = document.getElementById('imagePreview');
-            img.src = URL.createObjectURL(event.target.files[0]);
-            img.style.display = 'block';
-        }
+<div class="stat-card">
+    <form method="POST" action="{{ isset($product) ? route('admin.products.update', $product) : route('admin.products.store') }}" enctype="multipart/form-data">
+        @csrf
+        @isset($product) @method('PUT') @endisset
 
-        $(document).ready(function() {
-            $('form').on('submit', function() {
-                // Content
-                let contentStr = $('textarea[name="content"]').val().trim();
-                if (contentStr) {
-                    let contentArray = contentStr.split('\n').map(s => s.trim()).filter(s => s);
-                    $('form').append(`<input type="hidden" name="content" value='${JSON.stringify(contentArray)}'>`);
-                    $('textarea[name="content"]').prop('disabled', true);
-                }
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                    <input type="text" name="title" class="form-control" value="{{ old('title', isset($product) ? $product->title : '') }}">
+                    @error('title') <p class="text-danger small">{{ $message }}</p> @enderror
+                </div>
 
-                // Features
-                let featuresStr = $('textarea[name="features"]').val().trim();
-                if (featuresStr) {
-                    let featuresArray = featuresStr.split('\n').map(s => s.trim()).filter(s => s);
-                    $('form').append(`<input type="hidden" name="features" value='${JSON.stringify(featuresArray)}'>`);
-                    $('textarea[name="features"]').prop('disabled', true);
-                }
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Description</label>
+                    <textarea name="description" rows="3" class="form-control">{{ old('description', isset($product) ? $product->description : '') }}</textarea>
+                </div>
 
-                // Specs
-                let specsStr = $('textarea[name="specs"]').val().trim();
-                if (specsStr) {
-                    let specsObj = {};
-                    specsStr.split('\n').forEach(line => {
-                        let parts = line.split(':');
-                        if (parts.length === 2) {
-                            specsObj[parts[0].trim()] = parts[1].trim();
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-medium">Price (₹)</label>
+                        <input type="number" step="0.01" name="price" class="form-control" value="{{ old('price', isset($product) ? $product->price : '') }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-medium">Model Number</label>
+                        <input type="text" name="model_no" class="form-control" value="{{ old('model_no', isset($product) ? $product->model_no : '') }}">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-medium">Warranty (Months)</label>
+                        <input type="number" name="warranty_months" class="form-control" value="{{ old('warranty_months', isset($product) ? $product->warranty_months : 12) }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-medium">Position</label>
+                        <input type="number" name="position" class="form-control" value="{{ old('position', isset($product) ? $product->position : 0) }}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Features (one per line)</label>
+                    <textarea name="features" rows="3" class="form-control" placeholder="Feature 1">{{ old('features', isset($product->features) ? implode("\n", $product->features) : '') }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Specifications (key:value per line)</label>
+                    <textarea name="specs" rows="4" class="form-control" placeholder="model:SP-01">{{ old('specs', isset($product->specs) ? collect($product->specs)->map(fn($v,$k)=>$k.':'.$v)->implode("\n") : '') }}</textarea>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Image</label>
+                    <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
+                    @php
+                        $productImage = null;
+
+                        if (!empty($product->image ?? null)) {
+                            $productImage = str_starts_with($product->image, 'products/') && Storage::disk('public')->exists($product->image)
+                                ? Storage::url($product->image)
+                                : asset('assets/images/' . basename($product->image));
                         }
-                    });
-                    $('form').append(`<input type="hidden" name="specs" value='${JSON.stringify(specsObj)}'>`);
-                    $('textarea[name="specs"]').prop('disabled', true);
-                }
-            });
-        });
-    </script>
-    @endpush
+                    @endphp
+                    <img id="imagePreview" src="{{ $productImage }}" class="mt-2 rounded" width="100%" style="{{ $productImage ? '' : 'display: none;' }}">
+                </div>
 
-</x-admin-layout>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="active" {{ (old('status', isset($product) ? $product->status : 'active') == 'active') ? 'selected' : '' }}>Active</option>
+                        <option value="inactive" {{ (old('status', isset($product) ? $product->status : '') == 'inactive') ? 'selected' : '' }}>Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </div>
 
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn text-white" style="background: var(--primary);">
+                <i class="fas fa-save me-2"></i>{{ isset($product) ? 'Update' : 'Create' }}
+            </button>
+        </div>
+    </form>
+</div>
+
+@push('scripts')
+<script>
+function previewImage(event){
+    const img = document.getElementById('imagePreview');
+    img.src = URL.createObjectURL(event.target.files[0]);
+    img.style.display = 'block';
+}
+</script>
+@endpush
+@endsection

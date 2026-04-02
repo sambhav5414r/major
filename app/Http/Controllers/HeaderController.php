@@ -12,10 +12,15 @@ class HeaderController extends Controller
 {
     public function index(Request $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
+        $showDeleted = $request->input('view') === 'deleted';
         $query = Header::query()->latest();
+
+        if ($showDeleted) {
+            $query->onlyTrashed();
+        }
 
         $status = $request->input('status');
 
@@ -35,14 +40,14 @@ class HeaderController extends Controller
         $headers = $query->get();
 
         if ($request->ajax()) {
-            $html = FacadesView::make('admin.pages.header.list', compact('headers'))->render();
+            $html = FacadesView::make('admin.pages.header.list', compact('headers', 'showDeleted'))->render();
 
             return response()->json([
                 'html' => $html,
             ]);
         }
 
-        return view('admin.pages.header.index', compact('headers'));
+        return view('admin.pages.header.index', compact('headers', 'showDeleted'));
     }
 
     /**
@@ -50,7 +55,7 @@ class HeaderController extends Controller
      */
     public function create()
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -62,14 +67,14 @@ class HeaderController extends Controller
      */
     public function store(HeaderRequest $request)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $file         = $data['image'];
+            $file = $data['image'];
             $originalName = $file->getClientOriginalName();
 
             $data['image'] = Storage::disk('public')->putFileAs('headers', $file, $originalName);
@@ -77,7 +82,7 @@ class HeaderController extends Controller
 
         Header::create($data);
 
-        return redirect()->route('headers.index')->with('success', 'Header created successfully');
+        return redirect()->route('admin.headers.index')->with('success', 'Header created successfully');
     }
 
     /**
@@ -85,7 +90,7 @@ class HeaderController extends Controller
      */
     public function edit(Header $header)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -97,7 +102,7 @@ class HeaderController extends Controller
      */
     public function update(HeaderRequest $request, Header $header)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
         }
 
@@ -109,7 +114,7 @@ class HeaderController extends Controller
                 Storage::disk('public')->delete($header->image);
             }
 
-            $file         = $request->file('image');
+            $file = $request->file('image');
             $originalName = $file->getClientOriginalName();
 
             $data['image'] = Storage::disk('public')->putFileAs('headers', $file, $originalName);
@@ -117,7 +122,7 @@ class HeaderController extends Controller
 
         $header->update($data);
 
-        return redirect()->route('headers.index')->with('success', 'Header updated successfully');
+        return redirect()->route('admin.headers.index')->with('success', 'Header updated successfully');
     }
 
     /**
@@ -125,17 +130,8 @@ class HeaderController extends Controller
      */
     public function destroy(Header $header)
     {
-        if (!auth()->check() || auth()->user()->role !== 'admin') {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
             abort(403, 'Unauthorized. Admin role required.');
-        }
-
-        if ($header->image) {
-
-            $imageUsedCount = Header::where('image', $header->image)->count();
-
-            if ($imageUsedCount === 1) {
-                Storage::disk('public')->delete($header->image);
-            }
         }
 
         $header->delete();
@@ -143,5 +139,31 @@ class HeaderController extends Controller
         return back()->with('success', 'Header deleted successfully');
     }
 
-}
+    public function restore($headerId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
 
+        Header::onlyTrashed()->findOrFail($headerId)->restore();
+
+        return back()->with('success', 'Header recovered successfully');
+    }
+
+    public function forceDelete($headerId)
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized. Admin role required.');
+        }
+
+        $header = Header::onlyTrashed()->findOrFail($headerId);
+
+        if ($header->image && Storage::disk('public')->exists($header->image)) {
+            Storage::disk('public')->delete($header->image);
+        }
+
+        $header->forceDelete();
+
+        return back()->with('success', 'Header permanently deleted');
+    }
+}

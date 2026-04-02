@@ -7,7 +7,7 @@
         <!-- Background Image -->
         <div class="absolute inset-0 opacity-10">
             <div class="absolute inset-0"
-                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('resources/assets/images/about-hero.png') }}');
+                style="background-image: url('{{ !empty($header?->image) ? Storage::url($header->image) : asset('assets/images/about-hero.png') }}');
                     background-size: cover;
                     background-position: center;">
             </div>
@@ -30,11 +30,11 @@
 
                 @if (!empty($header?->description))
                     <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 font-light mt-2 md:mt-3">
-                        {{ $header->description }}
+                        {{ $activeCategoryLabel ? 'Showing products for ' . $activeCategoryLabel : $header->description }}
                     </p>
                 @else
                     <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 font-light mt-2 md:mt-3">
-                        High-quality food machinery for your production needs
+                        {{ $activeCategoryLabel ? 'Showing products for ' . $activeCategoryLabel : 'High-quality food machinery for your production needs' }}
                     </p>
                 @endif
 
@@ -46,10 +46,30 @@
     <!-- Products Grid -->
     <section class="section-padding bg-gray-50">
         <div class="container mx-auto px-4">
+            @if($activeCategoryLabel)
+                <div class="mb-8 flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-secondary">
+                        {{ $activeCategoryLabel }}
+                    </span>
+                    <a href="{{ route('products') }}" class="inline-flex items-center rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white">
+                        View All Products
+                    </a>
+                </div>
+            @endif
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 @forelse($products as $product)
-                    <div
-                        class="bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300">
+                    @php
+                        $productImage = asset('assets/images/Product (1).jpg');
+
+                        if (!empty($product->image)) {
+                            $productImage = str_starts_with($product->image, 'products/') && Storage::disk('public')->exists($product->image)
+                                ? Storage::url($product->image)
+                                : asset('assets/images/' . basename($product->image));
+                        }
+                    @endphp
+                    <a href="{{ route('product-detail', $product->slug) }}"
+                        class="block bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll group hover:shadow-xl hover:-translate-y-2.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2">
                         <div class="relative h-64 bg-gray-100 overflow-hidden">
                             <!-- Diagonal Banner -->
                             <div
@@ -59,7 +79,7 @@
                             </div>
                             <!-- Product Image -->
                             @if ($product->image)
-                                <img src="{{ str_starts_with($product->image, 'products/') ? Storage::url($product->image) : Vite::asset('resources/assets/images/' . $product->image) }}"
+                                <img src="{{ $productImage }}"
                                     alt="{{ $product->title }}"
                                     class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500">
                             @endif
@@ -73,14 +93,13 @@
                             @endif
                             <p class="text-gray-600 text-sm mb-4">
                                 {{ $product->description ?? 'High quality food processing machine' }}</p>
-                            <a href="{{ route('product-detail', $product->slug) }}"
-                                class="text-secondary font-semibold hover:underline inline-flex items-center group">
+                            <span class="text-secondary font-semibold inline-flex items-center">
                                 View Product
                                 <i
                                     class="fas fa-arrow-right ml-2 text-sm transform group-hover:translate-x-1 transition-transform"></i>
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="col-span-full text-center py-12 text-gray-500">
                         <i class="fas fa-boxes text-6xl mb-4 opacity-50"></i>

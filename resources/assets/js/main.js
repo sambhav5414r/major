@@ -48,6 +48,38 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  // Leadership carousel (About page): left = previous, right = next slide
+  if (typeof jQuery !== 'undefined' && jQuery('.leadership-carousel').length) {
+    jQuery('.leadership-carousel').owlCarousel({
+      loop: true,
+      margin: 24,
+      nav: true,
+      dots: true,
+      autoplay: false,
+      navText: [
+        '<span class="leadership-carousel-nav-btn" aria-label="Previous"><i class="fas fa-chevron-left" aria-hidden="true"></i></span>',
+        '<span class="leadership-carousel-nav-btn" aria-label="Next"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>',
+      ],
+      responsive: {
+        0: {
+          items: 1,
+        },
+        640: {
+          items: 1,
+        },
+        768: {
+          items: 2,
+        },
+        1024: {
+          items: 3,
+        },
+        1280: {
+          items: 4,
+        },
+      },
+    });
+  }
+
   // Gallery Lightbox
   const galleryImages = document.querySelectorAll('.gallery-item img');
   const lightbox = document.getElementById('lightbox');
@@ -168,24 +200,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Animate on scroll
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in-up');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
-  });
+  // Animate on scroll (Replaced by AOS)
+  // document.querySelectorAll('.animate-on-scroll').forEach(el => {
+  //   observer.observe(el);
+  // });
 
   // Mobile Support Menu Toggle
   const supportMobileToggle = document.getElementById('support-mobile-toggle');

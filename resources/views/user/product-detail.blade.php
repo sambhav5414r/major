@@ -1,8 +1,16 @@
 <x-guest-layout>
+    <style>
+        .old-truck-icon {
+            width: 80px;
+            height: 60px;
+            margin: 0 auto;
+        }
+    </style>
+    
     <!-- Page Header -->
     <section class="bg-gradient-to-br from-primary via-primary-dark to-primary text-white py-12 md:py-20 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
-            <div class="absolute inset-0" style="background-image: url('{{ Vite::asset('resources/assets/images/about-hero.png') }}'); background-size: cover; background-position: center;"></div>
+            <div class="absolute inset-0" style="background-image: url('{{ asset('assets/images/about-hero.png') }}'); background-size: cover; background-position: center;"></div>
         </div>
         <div class="container mx-auto px-4 relative z-10">
             <div class="max-w-3xl">
@@ -44,9 +52,18 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                 <!-- Product Image -->
                 <div class="animate-on-scroll">
+                    @php
+                        $productImage = asset('assets/images/Product (1).jpg');
+
+                        if (!empty($product->image)) {
+                            $productImage = str_starts_with($product->image, 'products/') && Storage::disk('public')->exists($product->image)
+                                ? Storage::url($product->image)
+                                : asset('assets/images/' . basename($product->image));
+                        }
+                    @endphp
                     <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
                         <img id="product-image"
-                            src="{{ str_starts_with($product->image, 'products/') ? Storage::url($product->image) : Vite::asset('resources/assets/images/' . $product->image) }}"
+                            src="{{ $productImage }}"
                             alt="{{ $product->title }}"
                             class="w-full h-auto object-contain rounded-lg">
                     </div>
@@ -78,16 +95,29 @@
 
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row gap-4 mb-8">
-                        <a href="{{ route('contact') }}" class="bg-[#F67325] hover:bg-[#D65F14] text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
-                            <i class="fas fa-phone mr-2"></i> Get Quote
-                        </a>
-                        <a href="{{ route('contact') }}" class="bg-white border-2 border-[#F67325] text-[#F67325] px-8 py-3.5 rounded-lg font-semibold hover:bg-[#F67325] hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
-                            <i class="fas fa-calendar-alt mr-2"></i> Request Demo
-                        </a>
-                        @if($product->price)
-                            <button onclick="openPaymentModal()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
-                                <i class="fas fa-credit-card mr-2"></i> Pay Now
+                        <form action="{{ route('cart.add') }}" method="POST" class="flex-1 sm:flex-none">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+                            <button type="submit" class="w-full bg-[#F67325] hover:bg-[#D65F14] text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
                             </button>
+                        </form>
+
+                        <form action="{{ route('wishlist.toggle') }}" method="POST" class="flex-1 sm:flex-none">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+                            @php
+                                $isInWishlist = Auth::user()->wishlists()->where('product_id', $product->id)->exists();
+                            @endphp
+                            <button type="submit" class="w-full bg-white border-2 border-[#F67325] text-[#F67325] px-8 py-3.5 rounded-lg font-semibold hover:bg-[#F67325] hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center">
+                                <i class="fas fa-heart mr-2 {{ $isInWishlist ? 'text-red-500' : '' }}"></i> {{ $isInWishlist ? 'In Wishlist' : 'Wishlist' }}
+                            </button>
+                        </form>
+
+                        @if($product->price)
+                            <a href="{{ route('checkout.product', $product->id) }}" class="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-center inline-block">
+                                <i class="fas fa-bolt mr-2"></i> Buy Now
+                            </a>
                         @endif
                     </div>
 
@@ -135,7 +165,7 @@
 
                 <!-- USP 2 -->
                 <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 animate-on-scroll">
-                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-secondary to-secondary-light rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-truck text-3xl text-white"></i>
                     </div>
                     <h3 class="text-xl font-bold text-primary mb-4">Portable & Ideal for Hotels & Caterers</h3>
@@ -436,7 +466,7 @@
                             Payment Method
                         </h4>
 
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
                             <label class="payment-method-card selected cursor-pointer">
                                 <input type="radio" name="payment_method" value="upi" checked>
                                 <div class="payment-method-content">
@@ -464,14 +494,6 @@
                                 </div>
                             </label>
 
-                            <label class="payment-method-card cursor-pointer">
-                                <input type="radio" name="payment_method" value="wallet">
-                                <div class="payment-method-content">
-                                    <i class="fas fa-wallet text-2xl mb-2 text-gray-500"></i>
-                                    <span class="font-medium">Wallet</span>
-                                    <small class="block text-xs text-gray-500 mt-1">Paytm, Mobikwik</small>
-                                </div>
-                            </label>
                         </div>
                     </div>
 
@@ -533,7 +555,7 @@
                         </h5>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Select Bank <span class="text-red-500">*</span></label>
-                            <select name="bank_name" id="inputBankName"
+                            <select name="bank_name" id="inputBankName" onchange="showBankForm()"
                                     class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
                                 <option value="">-- Select Bank --</option>
                                 <option value="sbi">State Bank of India</option>
@@ -549,44 +571,37 @@
                             </select>
                             <small class="text-red-500 error-msg hidden" id="errorBankName"></small>
                         </div>
-                    </div>
-
-                    <!-- Wallet Details -->
-                    <div id="walletDetails" class="mb-6 p-4 bg-yellow-50 rounded-xl border border-yellow-200 hidden">
-                        <h5 class="font-bold text-yellow-800 mb-3 flex items-center">
-                            <i class="fas fa-wallet mr-2"></i> Select Wallet
-                        </h5>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                            <label class="wallet-option cursor-pointer">
-                                <input type="radio" name="wallet_type" value="paytm" class="hidden">
-                                <div class="wallet-option-content">
-                                    <img src="https://cdn-icons-png.flaticon.com/128/5968/5968133.png" alt="Paytm" class="w-10 h-10 mx-auto mb-1">
-                                    <span class="text-xs font-medium">Paytm</span>
+                        
+                        <!-- Bank Form - Shows when bank is selected -->
+                        <div id="bankFormDetails" class="mt-4 hidden">
+                            <div class="bg-white p-4 rounded-xl border border-green-200">
+                                <h6 class="font-bold text-green-800 mb-3"><i class="fas fa-lock mr-2"></i>Enter Bank Details</h6>
+                                <div class="mb-3">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Account Number <span class="text-red-500">*</span></label>
+                                    <input type="text" name="account_number" id="inputAccountNumber" placeholder="Enter your bank account number"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                    <small class="text-red-500 error-msg hidden" id="errorAccountNumber"></small>
                                 </div>
-                            </label>
-                            <label class="wallet-option cursor-pointer">
-                                <input type="radio" name="wallet_type" value="phonepe" class="hidden">
-                                <div class="wallet-option-content">
-                                    <img src="https://cdn-icons-png.flaticon.com/128/6124/6124998.png" alt="PhonePe" class="w-10 h-10 mx-auto mb-1">
-                                    <span class="text-xs font-medium">PhonePe</span>
+                                <div class="mb-3">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Account Number <span class="text-red-500">*</span></label>
+                                    <input type="text" name="confirm_account_number" id="inputConfirmAccountNumber" placeholder="Re-enter account number"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                    <small class="text-red-500 error-msg hidden" id="errorConfirmAccountNumber"></small>
                                 </div>
-                            </label>
-                            <label class="wallet-option cursor-pointer">
-                                <input type="radio" name="wallet_type" value="gpay" class="hidden">
-                                <div class="wallet-option-content">
-                                    <img src="https://cdn-icons-png.flaticon.com/128/6124/6124997.png" alt="Google Pay" class="w-10 h-10 mx-auto mb-1">
-                                    <span class="text-xs font-medium">Google Pay</span>
+                                <div class="mb-3">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">IFSC Code <span class="text-red-500">*</span></label>
+                                    <input type="text" name="ifsc_code" id="inputIfscCode" placeholder="e.g., SBIN0001234" maxlength="11"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                    <small class="text-red-500 error-msg hidden" id="errorIfscCode"></small>
                                 </div>
-                            </label>
-                            <label class="wallet-option cursor-pointer">
-                                <input type="radio" name="wallet_type" value="amazon" class="hidden">
-                                <div class="wallet-option-content">
-                                    <img src="https://cdn-icons-png.flaticon.com/128/5968/5968848.png" alt="Amazon Pay" class="w-10 h-10 mx-auto mb-1">
-                                    <span class="text-xs font-medium">Amazon Pay</span>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Account Holder Name <span class="text-red-500">*</span></label>
+                                    <input type="text" name="account_holder_name" id="inputAccountHolderName" placeholder="Name as per bank records"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F67325] focus:border-transparent">
+                                    <small class="text-red-500 error-msg hidden" id="errorAccountHolderName"></small>
                                 </div>
-                            </label>
+                            </div>
                         </div>
-                        <small class="text-red-500 error-msg hidden mt-2 block" id="errorWalletType"></small>
                     </div>
 
                     <!-- Terms -->
@@ -595,7 +610,7 @@
                             <input type="checkbox" name="terms" id="termsCheckbox" required
                                    class="w-5 h-5 mt-0.5 text-[#F67325] border-gray-300 rounded focus:ring-[#F67325]">
                             <span class="ml-3 text-sm text-gray-600">
-                                I agree to the <a href="#" class="text-[#F67325] hover:underline">Terms & Conditions</a>
+                                I agree to the <a href="{{ route('terms') }}" class="text-[#F67325] hover:underline">Terms & Conditions</a>
                                 and <a href="#" class="text-[#F67325] hover:underline">Privacy Policy</a>
                             </span>
                         </label>
@@ -616,6 +631,7 @@
                         <i class="fas fa-lock"></i>
                         <span id="payButtonText">Pay ₹{{ number_format($product->price, 2) }}</span>
                     </button>
+                    <p class="text-xs text-gray-500 text-center mt-3">By continuing, you agree to the Terms & Conditions.</p>
                 </form>
 
                 <!-- Security Badge -->
@@ -641,6 +657,16 @@
             resetForm();
         }
 
+        function showBankForm() {
+            const bankName = document.getElementById('inputBankName').value;
+            const bankForm = document.getElementById('bankFormDetails');
+            if (bankName) {
+                bankForm.classList.remove('hidden');
+            } else {
+                bankForm.classList.add('hidden');
+            }
+        }
+
         function resetForm() {
             document.getElementById('paymentForm').reset();
             document.querySelectorAll('.error-msg').forEach(el => {
@@ -660,8 +686,7 @@
             document.getElementById('upiDetails').classList.remove('hidden');
             document.getElementById('cardDetails').classList.add('hidden');
             document.getElementById('netbankingDetails').classList.add('hidden');
-            document.getElementById('walletDetails').classList.add('hidden');
-            document.querySelectorAll('.wallet-option-content').forEach(el => el.classList.remove('selected-wallet'));
+            document.getElementById('bankFormDetails').classList.add('hidden');
         }
 
         function validateForm() {
@@ -735,30 +760,46 @@
                 const cardExpiry = document.getElementById('inputCardExpiry');
                 const cardCvv = document.getElementById('inputCardCvv');
                 const cardName = document.getElementById('inputCardName');
+                const cleanedCardNumber = cardNumber.value.replace(/\s/g, '');
+                const expiryValue = cardExpiry.value.trim();
+                const expiryMatch = expiryValue.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+                const cvvValue = cardCvv.value.trim();
                 
-                const cleanCardNumber = cardNumber.value.replace(/\s/g, '');
-                if (!cleanCardNumber || cleanCardNumber.length < 16) {
+                if (cleanedCardNumber.length !== 16) {
                     document.getElementById('errorCardNumber').textContent = 'Please enter a valid 16-digit card number';
                     document.getElementById('errorCardNumber').classList.remove('hidden');
                     cardNumber.classList.add('border-red-500');
-                    errors.push('Please enter a valid card number');
+                    errors.push('Card number must be exactly 16 digits');
                     isValid = false;
                 }
                 
-                const expiryRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
-                if (!expiryRegex.test(cardExpiry.value)) {
+                if (!expiryMatch) {
                     document.getElementById('errorCardExpiry').textContent = 'Please enter valid expiry (MM/YY)';
                     document.getElementById('errorCardExpiry').classList.remove('hidden');
                     cardExpiry.classList.add('border-red-500');
                     errors.push('Please enter valid card expiry date');
                     isValid = false;
+                } else {
+                    const expiryMonth = Number(expiryMatch[1]);
+                    const expiryYear = 2000 + Number(expiryMatch[2]);
+                    const today = new Date();
+                    const currentMonth = today.getMonth() + 1;
+                    const currentYear = today.getFullYear();
+
+                    if (expiryYear < currentYear || (expiryYear === currentYear && expiryMonth < currentMonth)) {
+                        document.getElementById('errorCardExpiry').textContent = 'Card expiry date cannot be in the past';
+                        document.getElementById('errorCardExpiry').classList.remove('hidden');
+                        cardExpiry.classList.add('border-red-500');
+                        errors.push('Card expiry date cannot be in the past');
+                        isValid = false;
+                    }
                 }
                 
-                if (!cardCvv.value || cardCvv.value.length < 3) {
-                    document.getElementById('errorCardCvv').textContent = 'Please enter valid CVV';
+                if (!/^\d{3,4}$/.test(cvvValue)) {
+                    document.getElementById('errorCardCvv').textContent = 'CVV must be 3 or 4 digits';
                     document.getElementById('errorCardCvv').classList.remove('hidden');
                     cardCvv.classList.add('border-red-500');
-                    errors.push('Please enter valid CVV');
+                    errors.push('CVV must be 3 or 4 digits');
                     isValid = false;
                 }
                 
@@ -773,25 +814,53 @@
             
             if (paymentMethod === 'netbanking') {
                 const bankName = document.getElementById('inputBankName');
-                if (!bankName.value) {
+                if (!bankName.value.trim()) {
                     document.getElementById('errorBankName').textContent = 'Please select a bank';
                     document.getElementById('errorBankName').classList.remove('hidden');
                     bankName.classList.add('border-red-500');
                     errors.push('Please select a bank');
                     isValid = false;
+                } else {
+                    const accountNumber = document.getElementById('inputAccountNumber');
+                    const confirmAccountNumber = document.getElementById('inputConfirmAccountNumber');
+                    const ifscCode = document.getElementById('inputIfscCode');
+                    const accountHolderName = document.getElementById('inputAccountHolderName');
+                    
+                    if (!accountNumber.value.trim() || accountNumber.value.length < 9) {
+                        document.getElementById('errorAccountNumber').textContent = 'Please enter a valid account number (min 9 digits)';
+                        document.getElementById('errorAccountNumber').classList.remove('hidden');
+                        accountNumber.classList.add('border-red-500');
+                        errors.push('Please enter a valid account number');
+                        isValid = false;
+                    }
+                    
+                    if (!confirmAccountNumber.value.trim() || confirmAccountNumber.value !== accountNumber.value) {
+                        document.getElementById('errorConfirmAccountNumber').textContent = 'Account numbers do not match';
+                        document.getElementById('errorConfirmAccountNumber').classList.remove('hidden');
+                        confirmAccountNumber.classList.add('border-red-500');
+                        errors.push('Account numbers do not match');
+                        isValid = false;
+                    }
+                    
+                    const ifscRegex = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+                    if (!ifscRegex.test(ifscCode.value.trim())) {
+                        document.getElementById('errorIfscCode').textContent = 'Please enter a valid IFSC code (e.g., SBIN0001234)';
+                        document.getElementById('errorIfscCode').classList.remove('hidden');
+                        ifscCode.classList.add('border-red-500');
+                        errors.push('Please enter a valid IFSC code');
+                        isValid = false;
+                    }
+                    
+                    if (!accountHolderName.value.trim() || accountHolderName.value.length < 2) {
+                        document.getElementById('errorAccountHolderName').textContent = 'Please enter account holder name';
+                        document.getElementById('errorAccountHolderName').classList.remove('hidden');
+                        accountHolderName.classList.add('border-red-500');
+                        errors.push('Please enter account holder name');
+                        isValid = false;
+                    }
                 }
             }
             
-            if (paymentMethod === 'wallet') {
-                const walletChecked = document.querySelector('input[name="wallet_type"]:checked');
-                if (!walletChecked) {
-                    document.getElementById('errorWalletType').textContent = 'Please select a wallet';
-                    document.getElementById('errorWalletType').classList.remove('hidden');
-                    errors.push('Please select a wallet');
-                    isValid = false;
-                }
-            }
-
             if (!terms.checked) {
                 errors.push('Please accept the Terms & Conditions');
                 isValid = false;
@@ -804,6 +873,124 @@
             }
 
             return isValid;
+        }
+
+        function getPaymentMethodLabel(method) {
+            if (method === 'upi') return 'UPI';
+            if (method === 'card') return 'Card';
+            if (method === 'netbanking') return 'Net Banking';
+            return 'Payment';
+        }
+
+        function maskCardNumber(number) {
+            const cleaned = (number || '').replace(/\s/g, '');
+            if (cleaned.length < 4) return cleaned;
+            return '**** **** **** ' + cleaned.slice(-4);
+        }
+
+        async function showProductPaymentReview(formData) {
+            const method = formData.get('payment_method');
+            let methodDetails = getPaymentMethodLabel(method);
+
+            if (method === 'upi') {
+                methodDetails = `UPI ID: ${formData.get('upi_id')}`;
+            } else if (method === 'card') {
+                methodDetails = `Card: ${maskCardNumber(formData.get('card_number'))}`;
+            } else if (method === 'netbanking') {
+                methodDetails = `Bank: ${formData.get('bank_name') || 'Selected Bank'}`;
+            }
+
+            const result = await Swal.fire({
+                title: 'Review Payment',
+                html: `
+                    <div class="text-left space-y-3">
+                        <div><strong>Amount:</strong> ₹{{ number_format($product->price, 2) }}</div>
+                        <div><strong>Product:</strong> {{ addslashes($product->title) }}</div>
+                        <div><strong>Method:</strong> ${getPaymentMethodLabel(method)}</div>
+                        <div><strong>Details:</strong> ${methodDetails}</div>
+                    </div>
+                `,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonColor: '#F67325',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Continue Payment',
+                cancelButtonText: 'Cancel'
+            });
+
+            return result.isConfirmed;
+        }
+
+        async function simulateProductGateway(formData) {
+            const method = formData.get('payment_method');
+
+            await Swal.fire({
+                title: 'Connecting to secure gateway...',
+                html: 'Preparing your payment session',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                timer: 1200,
+                didOpen: () => Swal.showLoading()
+            });
+
+            if (method === 'upi') {
+                const result = await Swal.fire({
+                    title: 'Approve UPI Request',
+                    html: `A collect request has been sent to <strong>${formData.get('upi_id')}</strong>.<br>Please approve it in your UPI app to continue.`,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonColor: '#F67325',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'I Approved It',
+                    cancelButtonText: 'Cancel Payment'
+                });
+
+                return result.isConfirmed;
+            }
+
+            if (method === 'card') {
+                const otpResult = await Swal.fire({
+                    title: 'OTP Verification',
+                    input: 'text',
+                    inputLabel: 'Enter the 6-digit OTP sent to your registered mobile number',
+                    inputPlaceholder: '123456',
+                    inputAttributes: {
+                        maxlength: 6,
+                        inputmode: 'numeric'
+                    },
+                    showCancelButton: true,
+                    confirmButtonColor: '#F67325',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Verify OTP',
+                    preConfirm: (value) => {
+                        if (!/^\d{6}$/.test((value || '').trim())) {
+                            Swal.showValidationMessage('OTP must be exactly 6 digits');
+                            return false;
+                        }
+
+                        return value;
+                    }
+                });
+
+                return otpResult.isConfirmed;
+            }
+
+            if (method === 'netbanking') {
+                const result = await Swal.fire({
+                    title: 'Bank Authorization',
+                    html: `You are being redirected to <strong>${formData.get('bank_name') || 'your bank'}</strong> for secure authorization.<br>Continue after completing the bank login and payment approval.`,
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonColor: '#F67325',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Authorize Payment',
+                    cancelButtonText: 'Cancel Payment'
+                });
+
+                return result.isConfirmed;
+            }
+
+            return true;
         }
 
         async function initiatePayment(e) {
@@ -820,14 +1007,31 @@
             const payButtonText = document.getElementById('payButtonText');
 
             errorsDiv.classList.add('hidden');
+
+            const approvedReview = await showProductPaymentReview(formData);
+            if (!approvedReview) {
+                return false;
+            }
+
+            const approvedGateway = await simulateProductGateway(formData);
+            if (!approvedGateway) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Payment Cancelled',
+                    text: 'Your order was not placed because the payment was cancelled.',
+                    confirmButtonColor: '#F67325'
+                });
+                return false;
+            }
+
             payButton.disabled = true;
-            payButtonText.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+            payButtonText.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Verifying Payment...';
 
             try {
-                const response = await fetch('{{ route("payment.create-order") }}', {
+                const response = await fetch('{{ route("payment.verify") }}', {
                     method: 'POST',
                     headers: {
-                        'X-CSRF-TOKEN': formData.get('_token'),
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify({
@@ -842,105 +1046,46 @@
 
                 const data = await response.json();
 
-                if (data.errors || !response.ok) {
-                    let errorMessages = [];
-                    if (data.errors) {
-                        for (const [field, messages] of Object.entries(data.errors)) {
-                            const errorEl = document.getElementById('error' + field.charAt(0).toUpperCase() + field.slice(1));
-                            if (errorEl) {
-                                errorEl.textContent = messages[0];
-                                errorEl.classList.remove('hidden');
-                            }
-                            const inputEl = document.getElementById('input' + field.charAt(0).toUpperCase() + field.slice(1));
-                            if (inputEl) {
-                                inputEl.classList.add('border-red-500');
-                            }
-                            errorMessages.push(messages[0]);
-                        }
-                    }
-                    if (!response.ok) {
-                        errorMessages.push(data.error || 'Something went wrong');
-                    }
-                    const errorList = document.getElementById('errorList');
-                    errorList.innerHTML = errorMessages.map(e => `<li>${e}</li>`).join('');
-                    errorsDiv.classList.remove('hidden');
+                if (data.success) {
+                    const orderId = data.order_id || 'N/A';
                     payButton.disabled = false;
                     payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
-                    return false;
-                }
-
-                if (data.demo_mode) {
-                    closePaymentModal();
-                    window.location.href = '{{ route("payment.success") }}';
-                    return false;
-                }
-
-                const options = {
-                    key: '{{ config("services.razorpay.key_id") }}',
-                    amount: data.amount,
-                    currency: data.currency,
-                    name: 'VERTEX Enterprise',
-                    description: '{{ $product->title }}',
-                    order_id: data.order_id,
-                    prefill: {
-                        name: formData.get('name'),
-                        email: formData.get('email'),
-                        contact: formData.get('contact'),
-                    },
-                    theme: {
-                        color: '#F67325',
-                    },
-                    handler: async function(response) {
-                        await verifyPayment(response);
-                    },
-                    modal: {
-                        ondismiss: function() {
-                            payButton.disabled = false;
-                            payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Order Placed Successfully!',
+                        text: 'Your Order ID: ' + orderId,
+                        confirmButtonColor: '#F67325',
+                        confirmButtonText: 'View Order',
+                        allowOutsideClick: false
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = '{{ route("payment.success") }}';
                         }
-                    }
-                };
-
-                const rzp = new Razorpay(options);
-                rzp.on('payment.failed', function() {
-                    window.location.href = '{{ route("payment.failed") }}';
-                });
-                rzp.open();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Payment Failed',
+                        text: data.message || 'Something went wrong. Please try again.',
+                        confirmButtonColor: '#F67325'
+                    });
+                    payButton.disabled = false;
+                    payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
+                }
 
             } catch (error) {
-                const errorList = document.getElementById('errorList');
-                errorList.innerHTML = '<li>Something went wrong. Please try again.</li>';
-                errorsDiv.classList.remove('hidden');
+                console.error('Payment Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Error: ' + error.message,
+                    confirmButtonColor: '#F67325'
+                });
                 payButton.disabled = false;
                 payButtonText.innerHTML = 'Pay ₹{{ number_format($product->price, 2) }}';
             }
 
             return false;
-        }
-
-        async function verifyPayment(response) {
-            const formData = new FormData();
-            formData.append('_token', '{{ csrf_token() }}');
-            formData.append('razorpay_payment_id', response.razorpay_payment_id);
-            formData.append('razorpay_order_id', response.razorpay_order_id);
-            formData.append('razorpay_signature', response.razorpay_signature);
-
-            try {
-                const verifyResponse = await fetch('{{ route("payment.verify") }}', {
-                    method: 'POST',
-                    body: formData,
-                });
-
-                const verifyData = await verifyResponse.json();
-
-                if (verifyData.success) {
-                    window.location.href = '{{ route("payment.success") }}';
-                } else {
-                    window.location.href = '{{ route("payment.failed") }}';
-                }
-            } catch (error) {
-                window.location.href = '{{ route("payment.failed") }}';
-            }
         }
 
         document.getElementById('paymentModal').addEventListener('click', function(e) {
@@ -967,27 +1112,13 @@
                 document.getElementById('upiDetails').classList.add('hidden');
                 document.getElementById('cardDetails').classList.add('hidden');
                 document.getElementById('netbankingDetails').classList.add('hidden');
-                document.getElementById('walletDetails').classList.add('hidden');
-                
                 if (method === 'upi') {
                     document.getElementById('upiDetails').classList.remove('hidden');
                 } else if (method === 'card') {
                     document.getElementById('cardDetails').classList.remove('hidden');
                 } else if (method === 'netbanking') {
                     document.getElementById('netbankingDetails').classList.remove('hidden');
-                } else if (method === 'wallet') {
-                    document.getElementById('walletDetails').classList.remove('hidden');
                 }
-            });
-        });
-
-        // Wallet option selection
-        document.querySelectorAll('.wallet-option input').forEach(input => {
-            input.addEventListener('change', function() {
-                document.querySelectorAll('.wallet-option').forEach(opt => {
-                    opt.querySelector('.wallet-option-content').classList.remove('selected-wallet');
-                });
-                this.closest('.wallet-option').querySelector('.wallet-option-content').classList.add('selected-wallet');
             });
         });
 
@@ -1075,21 +1206,6 @@
         }
         .border-red-500 {
             border-color: #ef4444 !important;
-        }
-        .wallet-option-content {
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 12px 8px;
-            text-align: center;
-            transition: all 0.3s ease;
-            background: #f9fafb;
-        }
-        .wallet-option-content:hover {
-            border-color: #F67325;
-        }
-        .wallet-option-content.selected-wallet {
-            border-color: #F67325;
-            background: #fff7ed;
         }
     </style>
 </x-guest-layout>

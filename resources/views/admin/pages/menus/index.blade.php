@@ -1,97 +1,64 @@
-<x-admin-layout title="Menus">
+@extends('components.admin-layout')
 
-    <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="card-title mb-0">All Menus</h3>
+@section('title', 'Menus')
 
-            <div class="d-flex gap-2 ms-auto align-items-center">
-                <input type="text" id="search" class="form-control form-control-sm" placeholder="Search menu..."
-                    style="width: 200px">
-
-                <select id="status" class="form-select form-select-sm" style="width: 160px">
-                    <option value="">Select Status</option>
-                    <option value="1" @selected(request('status') === '1')>Active</option>
-                    <option value="0" @selected(request('status') === '0')>Inactive</option>
-                </select>
-
-                <a href="{{ route('menus.create') }}" class="btn btn-primary btn-sm">
-                    + Add Menu
-                </a>
-            </div>
-        </div>
-
-        {{-- BODY --}}
-        <div class="card-body">
-            <table class="table table-bordered table-hover">
-                <thead>
-                    <tr>
-                        <th style="width: 50px">#</th>
-                        <th>Title</th>
-                        <th>URL</th>
-                        <th>Class</th>
-                        <th>Sort Order</th>
-                        <th>Status</th>
-                        <th style="width: 150px">Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="menuTable">
-                    @include('admin.pages.menus.partials.table', ['menus' => $menus])
-                </tbody>
-            </table>
-        </div>
-
+@section('content')
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="fw-bold mb-1" style="color: var(--primary);">Menu Manager</h3>
+        <p class="text-muted mb-0 small">Manage website navigation menus</p>
     </div>
+    <a href="{{ route('admin.menus.create') }}" class="btn text-white" style="background: var(--primary);">
+        <i class="fas fa-plus me-2"></i> Add Menu
+    </a>
+</div>
 
-    {{-- AJAX SCRIPT --}}
-    @push('scripts')
-        <script>
-            $(document).ready(function() {
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
 
-                let timer = null;
+<div class="stat-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="btn-group" role="group" aria-label="Menu view switch">
+            <a href="{{ route('admin.menus.index') }}" class="btn {{ $showDeleted ? 'btn-outline-secondary' : 'btn-primary' }}">Active</a>
+            <a href="{{ route('admin.menus.index', ['view' => 'deleted']) }}" class="btn {{ $showDeleted ? 'btn-primary' : 'btn-outline-secondary' }}">Deleted</a>
+        </div>
+    </div>
+    <form method="GET" action="{{ route('admin.menus.index') }}" class="mb-3" data-live-search>
+        @if($showDeleted)
+            <input type="hidden" name="view" value="deleted">
+        @endif
+        <div class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Search..." value="{{ request('search') }}">
+            <select name="status" class="form-select" style="width: 150px;">
+                <option value="">All</option>
+                <option value="1" {{ request('status') == '1' ? 'selected' : '' }}>Active</option>
+                <option value="0" {{ request('status') == '0' ? 'selected' : '' }}>Inactive</option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+            <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
 
-                function fetchMenus() {
-                    $.ajax({
-                        url: "{{ route('menus.index') }}",
-                        type: "GET",
-                        data: {
-                            search: $('#search').val(),
-                            status: $('#status').val()
-                        },
-                        success: function(response) {
-                            $('#menuTable').html(response.html);
-                        }
-                    });
-                }
-
-                $('#search').on('keyup', function() {
-                    clearTimeout(timer);
-                    timer = setTimeout(fetchMenus, 300);
-                });
-
-                $('#status').on('change', fetchMenus);
-
-                $(document).on('click', '.btn-delete', function(e) {
-                    e.preventDefault();
-                    let form = $(this).closest('form');
-
-                    Swal.fire({
-                        title: 'Are you sure you want to delete Menu?',
-                        text: "This action cannot be undone!",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#d33',
-                        cancelButtonColor: '#6c757d',
-                        confirmButtonText: 'Yes'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            form.submit();
-                        }
-                    });
-                });
-
-                fetchMenus();
-            });
-        </script>
-    @endpush
-</x-admin-layout>
+    <div class="table-responsive">
+        <table class="table table-modern mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>URL</th>
+                    <th>Sort Order</th>
+                    <th>Status</th>
+                    <th width="150">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @include('admin.pages.menus.partials.table', ['menus' => $menus, 'showDeleted' => $showDeleted])
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection

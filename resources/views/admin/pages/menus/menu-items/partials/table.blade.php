@@ -14,24 +14,35 @@
     </td>
 
     <td>
-        <a href="{{ route('menu-items.menus.items.edit', [$menu, $item]) }}"
-           class="btn btn-sm btn-warning">Edit</a>
+        @if(!empty($showDeleted))
+            <form action="{{ route('menu-items.menus.items.restore', [$menu->id, $item->id]) }}"
+                  method="POST" class="d-inline">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="btn btn-sm btn-success">
+                    Recover
+                </button>
+            </form>
+        @else
+            <a href="{{ route('menu-items.menus.items.edit', [$menu, $item]) }}"
+               class="btn btn-sm btn-warning">Edit</a>
 
-        <form action="{{ route('menu-items.menus.items.destroy', [$menu, $item]) }}"
-              method="POST" class="d-inline">
-            @csrf
-            @method('DELETE')
-            <button type="submit"
-                    class="btn btn-sm btn-danger btn-delete">
-                Delete
-            </button>
-        </form>
+            <form action="{{ route('menu-items.menus.items.destroy', [$menu, $item]) }}"
+                  method="POST" class="d-inline">
+                @csrf
+                @method('DELETE')
+                <button type="submit"
+                        class="btn btn-sm btn-danger btn-delete">
+                    Delete
+                </button>
+            </form>
+        @endif
     </td>
 </tr>
 @empty
 <tr>
     <td colspan="7" class="text-center text-muted">
-        No menu items found.
+        {{ !empty($showDeleted) ? 'No deleted menu items found.' : 'No menu items found.' }}
     </td>
 </tr>
 @endforelse

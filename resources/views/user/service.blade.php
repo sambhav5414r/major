@@ -132,11 +132,11 @@
                                 </div>
                             </div>
                             <div class="space-y-3">
-                                <a href="tel:+918128148645" class="flex items-center text-white hover:text-[#F67325] transition-colors">
+                                <a href="https://wa.me/918128148645" target="_blank" class="flex items-center text-white hover:text-[#F67325] transition-colors">
                                     <i class="fas fa-phone w-5 mr-3"></i>
                                     <span class="font-semibold">+91 8128148645</span>
                                 </a>
-                                <a href="mailto:hello.vertexenterprise@gmail.com" class="flex items-center text-white hover:text-[#F67325] transition-colors">
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hello.vertexenterprise@gmail.com" target="_blank" class="flex items-center text-white hover:text-[#F67325] transition-colors">
                                     <i class="fas fa-envelope w-5 mr-3"></i>
                                     <span class="font-semibold break-all">hello.vertexenterprise@gmail.com</span>
                                 </a>
@@ -151,7 +151,7 @@
                                 </div>
                             </div>
                             <p class="text-gray-200 leading-relaxed">
-                                105, Amrut Udhyog Nagar, Laskana, Kamrej, Surat - 394185, Gujarat, India
+                                Sutex Bank College of Computer Applications & Science, Dilip Nagar, Amroli, Surat, Gujarat
                             </p>
                         </div>
                     </div>

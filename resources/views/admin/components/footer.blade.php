@@ -4,7 +4,7 @@
         <!--end::To the end-->
         <!--begin::Copyright-->
         <strong>
-           © 2024 VERTEX Enterprise. All Rights Reserved.
+           © 2026 VERTEX Enterprise. All Rights Reserved.
         </strong>
         <!--end::Copyright-->
       </footer>
